@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowRight,
   ChevronDown,
   CircleAlert,
@@ -39,7 +38,7 @@ const blank: Draft = {
   source: 'link',
   link: '',
   network: '',
-  reference: 'manual',
+  reference: 'link',
   address: '',
   amount: '',
   memo: '',
@@ -141,6 +140,7 @@ export function Inspector({ active }: { active: boolean }) {
   const invoiceLink = useRef<HTMLTextAreaElement>(null);
   const job = useRef<AbortController | null>(null);
   const version = useRef(0);
+  const manualRejected = draft.reference === 'manual' && rejected.length > 0;
   const dirty = Object.keys(blank).some(
     (key) => draft[key as keyof Draft] !== blank[key as keyof Draft],
   );
@@ -170,7 +170,6 @@ export function Inspector({ active }: { active: boolean }) {
 
   function change(patch: Partial<Draft>) {
     version.current++;
-    setExample(undefined);
     setAlert(undefined);
     setRejected((previous) => previous.filter((field) => !Object.hasOwn(patch, field)));
     setDraft((current) => ({ ...current, ...patch }));
@@ -242,24 +241,23 @@ export function Inspector({ active }: { active: boolean }) {
     }
     cancelRead();
     setAlert(undefined);
+    setExample(undefined);
     setReport(result);
     window.scrollTo(0, 0);
   }
 
   function showExample(key: Example) {
-    cancelRead();
-    setRejected([]);
+    if (busy) return;
     const data = examples[key];
-    const next: Draft = {
-      ...blank,
-      network: 'test',
-      link: data.request,
-      reference: 'link',
-      invoice: data.invoice,
-    };
-    setDraft(next);
+    const result = inspect(data.request, { network: 'test', invoice: data.invoice });
+    if (result.status === 'invalid') {
+      setAlert({ invalid: result });
+      return;
+    }
+    // Preview a read-only fixture over the form, not a replacement draft.
     setExample(key);
-    show(next);
+    setReport(result);
+    window.scrollTo(0, 0);
   }
 
   async function loadQR(files: FileList | null) {
@@ -312,10 +310,16 @@ export function Inspector({ active }: { active: boolean }) {
         example={example}
         reset={clear}
         edit={(invoice = false) => {
+          const preview = example;
           setReport(undefined);
+          setExample(undefined);
           window.scrollTo(0, 0);
           requestAnimationFrame(() => {
-            if (invoice) (invoiceInput.current ?? invoiceLink.current)?.focus();
+            if (preview) {
+              document
+                .querySelector<HTMLButtonElement>('[data-example="'.concat(preview, '"]'))
+                ?.focus({ preventScroll: true });
+            } else if (invoice) (invoiceInput.current ?? invoiceLink.current)?.focus();
             else (focusInput.current ?? fileInput.current)?.focus();
           });
         }}
@@ -330,20 +334,17 @@ export function Inspector({ active }: { active: boolean }) {
         <div>
           <h1>{t('mainTitle')}</h1>
           <p>{t('tagline')}</p>
-          <a className="examples-jump" href="#examples-title">
-            <ArrowDown aria-hidden="true" />
-            {t('examplesJump')}
-          </a>
         </div>
         <img className="hero-art" alt="" src="./scanner.svg" width="335" height="155" />
       </div>
+      <Examples choose={showExample} quick disabled={busy} />
       <form
         className="panel inspection"
         autoComplete="off"
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          if (!busy && !rejected.length) show(draft);
+          if (!busy && !manualRejected) show(draft);
         }}
       >
         <div className="two-sides">
@@ -470,14 +471,13 @@ export function Inspector({ active }: { active: boolean }) {
               <span className="optional">{t('optional')}</span>
             </div>
             <div className="invoice-mode">
-              {(['manual', 'link'] as const).map((kind) => (
+              {(['link', 'manual'] as const).map((kind) => (
                 <button
                   type="button"
                   key={kind}
                   aria-pressed={kind === draft.reference}
                   onClick={() => {
-                    if (kind !== draft.reference)
-                      change({ reference: kind, invoice: '', address: '', amount: '', memo: '' });
+                    if (kind !== draft.reference) change({ reference: kind });
                   }}
                 >
                   {t(kind === 'manual' ? 'manual' : 'invoiceLink')}
@@ -547,7 +547,7 @@ export function Inspector({ active }: { active: boolean }) {
             </p>
           </section>
         </div>
-        {!!rejected.length && (
+        {manualRejected && (
           <div className="input-error" role="alert">
             <CircleAlert />
             <div>
@@ -574,14 +574,13 @@ export function Inspector({ active }: { active: boolean }) {
                 {t('clear')}
               </button>
             )}
-            <button className="primary" type="submit" disabled={busy || !!rejected.length}>
+            <button className="primary" type="submit" disabled={busy || manualRejected}>
               {t('submit')}
               <ArrowRight />
             </button>
           </div>
         </div>
       </form>
-      <Examples choose={showExample} />
     </>
   );
 }

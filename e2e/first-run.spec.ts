@@ -9,7 +9,7 @@ for (const [name, width, height] of [
   ['phone', 390, 844],
 ] as const) {
   test(
-    'first viewport links to testnet examples without changing input: '.concat(name),
+    'one-click testnet examples are visible and Back keeps the draft: '.concat(name),
     async ({ page, context }) => {
       await page.setViewportSize({ width, height });
       await context.setOffline(true);
@@ -18,21 +18,35 @@ for (const [name, width, height] of [
         if (/^https?:/.test(request.url())) networkRequests.push(request.url());
       });
       await page.goto(html);
-      const cta = page.getByRole('link', { name: 'Try testnet examples' });
-      await expect(cta).toBeInViewport({ ratio: 1 });
+      const matching = page.getByRole('button', { name: /^Matching invoice/ });
+      const extra = page.getByRole('button', { name: /^Extra recipient/ });
+      await expect(matching).toBeInViewport({ ratio: 1 });
+      await expect(extra).toBeInViewport({ ratio: 1 });
+
       const draft = page.getByLabel('Paste a ZIP-321 payment link');
+      const invoice = page.getByLabel('Invoice link');
       const realExample = await readFile(sampleInvoice, 'utf8');
-      await draft.fill(realExample);
-      await cta.focus();
-      await cta.press('Enter');
-      await expect(page.getByRole('heading', { name: 'Try an example' })).toBeFocused();
-      await expect(draft).toHaveValue(realExample);
-      await expect(page.getByRole('heading', { name: 'Invoice matches' })).toHaveCount(0);
-      await page.getByRole('button', { name: /^Extra recipient/ }).click();
+      const expectedNetwork = page.getByLabel('Expected network');
+      await expect(page.getByRole('button', { name: 'Invoice link', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await draft.fill(realExample.concat('\n'));
+      await invoice.fill(realExample);
+      await expectedNetwork.selectOption('main');
+      await extra.focus();
+      await extra.press('Enter');
       await expect(page.getByRole('heading', { name: 'Invoice mismatch' })).toBeInViewport();
       await expect(page.locator('.metrics .money')).toHaveText(['0.05 ZEC', '0.05 ZEC']);
-      await page.getByRole('button', { name: /^Matching invoice/ }).click();
+
+      await page.getByRole('button', { name: 'Back to my inputs' }).click();
+      await expect(extra).toBeFocused();
+      await expect(draft).toHaveValue(realExample.concat('\n'));
+      await expect(invoice).toHaveValue(realExample);
+      await expect(expectedNetwork).toHaveValue('main');
+      await matching.click();
       await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeInViewport();
+      await expect(page.locator('#report-memo-status')).toHaveText('Memo matches');
       await expect(page.locator('.memo-details')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
@@ -55,10 +69,10 @@ test('invoice guidance preserves decode-only and surfaces the identical-URI sour
   await draft.fill(uri);
   await submit.click();
   await expect(page.getByRole('heading', { name: 'Request decoded' })).toBeVisible();
+  await expect(page.locator('#report-memo-status')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Add an invoice' }).click();
-  await expect(page.getByLabel('Recipient address')).toBeFocused();
-  await page.getByRole('button', { name: 'Invoice link', exact: true }).click();
+  await expect(page.getByLabel('Invoice link')).toBeFocused();
   await page.getByLabel('Invoice link').fill(uri);
   await submit.click();
   await expect(page.getByRole('heading', { name: 'Invoice matches' })).toHaveAttribute(
@@ -80,4 +94,44 @@ test('invoice guidance preserves decode-only and surfaces the identical-URI sour
     expectedOutputs: 1,
     differences: [],
   });
+});
+
+test('manual and URI modes retain separate inputs; memo status does not reveal content', async ({
+  page,
+  context,
+}) => {
+  await context.setOffline(true);
+  await page.goto(html);
+  const uri = await readFile(sampleInvoice, 'utf8');
+  const recipient = uri.slice(6).split('?')[0] ?? '';
+  const knownMemo = 'Ordinary alternate QA note';
+  const invoice = page.getByLabel('Invoice link');
+  const draft = page.getByLabel('Paste a ZIP-321 payment link');
+  const manual = page.getByRole('button', { name: 'Enter details' });
+  const link = page.getByRole('button', { name: 'Invoice link', exact: true });
+  const submit = page.getByRole('button', { name: 'Inspect payment' });
+  await draft.fill(uri);
+  await invoice.fill(uri);
+  await manual.click();
+  await page.getByLabel('Recipient address').fill(recipient);
+  await page.getByLabel('Amount').fill('0.05');
+  await page.getByLabel('Memo', { exact: true }).fill(knownMemo);
+  await link.click();
+  await expect(invoice).toHaveValue(uri);
+  await manual.click();
+  await expect(page.getByLabel('Memo', { exact: true })).toHaveValue(knownMemo);
+  await submit.click();
+  await expect(page.getByRole('heading', { name: 'Invoice mismatch' })).toBeVisible();
+  await expect(page.locator('#report-memo-status')).toHaveText('Memo differs');
+  await expect(page.locator('.diff-row')).toHaveCount(1);
+  await expect(page.getByText(knownMemo, { exact: true })).toHaveCount(0);
+  await expect(page.locator('.memo-details')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Edit inputs' }).click();
+  await expect(draft).toBeFocused();
+  await draft.fill('zcash:'.concat(recipient, '?amount=0.05'));
+  await page.getByLabel('Memo', { exact: true }).fill('');
+  await submit.click();
+  await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
+  await expect(page.locator('#report-memo-status')).toHaveCount(0);
 });

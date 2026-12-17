@@ -261,6 +261,28 @@ function Payment({ payment: p }: { payment: Output }) {
   );
 }
 
+function memoVerdict(r: Report) {
+  if (r.status === 'match' && r.request.outputs.some((output) => output.memo !== undefined)) {
+    return 'memoMatches';
+  }
+  if (r.status !== 'mismatch') return undefined;
+  const clearMemoDifference = r.diffs.some((diff) => {
+    if (diff.kind !== 'memo') return false;
+    const actual = r.request.outputs.find((output) => output.index === diff.actual);
+    const expected = r.invoice.outputs.find((output) => output.index === diff.expected);
+    if (!actual || !expected || actual.address !== expected.address) return false;
+    // Diagnostic pairing may be ambiguous when recipients repeat. A summary
+    // is safe only when this exact receiver occurs once on both sides.
+    const receiver = actual.address.toLowerCase();
+    return (
+      r.request.outputs.filter((output) => output.address.toLowerCase() === receiver).length ===
+        1 &&
+      r.invoice.outputs.filter((output) => output.address.toLowerCase() === receiver).length === 1
+    );
+  });
+  return clearMemoDifference ? 'memoDiffers' : undefined;
+}
+
 export function Results({ result: r, example, reset, edit, tryExample }: ResultProps) {
   const { t, note } = useCopy();
   const [Icon, title, desc] = banners[r.status];
@@ -269,6 +291,7 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
     if (r) heading.current?.focus({ preventScroll: true });
   }, [r]);
   const showInvoice = r.status !== 'inspected';
+  const memoStatus = memoVerdict(r);
   const sourceCaution = r.warnings.includes('IDENTICAL_INPUTS');
   const StatusIcon = sourceCaution ? AlertTriangle : Icon;
   const otherWarnings = r.warnings.filter((code) => code !== 'IDENTICAL_INPUTS');
@@ -276,13 +299,14 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
     'report-verdict-description',
     ...(showInvoice ? ['report-invoice-source'] : []),
     ...(sourceCaution ? ['report-identical-inputs'] : []),
+    ...(memoStatus ? ['report-memo-status'] : []),
   ].join(' ');
   return (
     <div className="results">
       <div className="result-navigation">
         <button className="back" type="button" onClick={() => edit()}>
           <ArrowLeft />
-          {t('edit')}
+          {t(example ? 'backToDraft' : 'edit')}
         </button>
         {example && (
           <span className="tag">
@@ -321,6 +345,11 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
             {sourceCaution && (
               <p id="report-identical-inputs" className="source-caution-note">
                 {note('IDENTICAL_INPUTS')}
+              </p>
+            )}
+            {memoStatus && (
+              <p id="report-memo-status" className="memo-status">
+                {t(memoStatus)}
               </p>
             )}
           </div>

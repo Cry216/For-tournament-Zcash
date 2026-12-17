@@ -313,27 +313,6 @@ small {
   font-size: 16px;
   letter-spacing: -0.012em;
 }
-.examples-jump {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  min-height: 36px;
-  padding: 6px 10px;
-  color: var(--accent-strong);
-  background: var(--tint);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.examples-jump:hover {
-  text-decoration: underline;
-}
-.examples-jump svg {
-  width: 16px;
-  height: 16px;
-}
 .hero-art {
   position: absolute;
   right: 0;

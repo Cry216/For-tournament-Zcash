@@ -108,6 +108,10 @@
   font-weight: 620;
   margin-top: 8px;
 }
+.verdict .memo-status {
+  font-weight: 600;
+  margin-top: 8px;
+}
 .status-icon {
   display: grid;
   place-items: center;

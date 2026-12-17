@@ -8,10 +8,21 @@ const choices = [
   ['amount', 'amountCase', 'amountHelp', ArrowRightLeft],
 ] as const;
 
-export function Examples({ choose }: { choose: (name: Example) => void }) {
+export function Examples({
+  choose,
+  quick = false,
+  disabled = false,
+}: {
+  choose: (name: Example) => void;
+  quick?: boolean;
+  disabled?: boolean;
+}) {
   const { t } = useCopy();
   return (
-    <section className="examples" aria-labelledby="examples-title">
+    <section
+      className={quick ? 'examples quick-examples' : 'examples'}
+      aria-labelledby="examples-title"
+    >
       <div className="examples-heading">
         <h2 id="examples-title" tabIndex={-1}>
           {t('examples')}
@@ -24,6 +35,7 @@ export function Examples({ choose }: { choose: (name: Example) => void }) {
             key={id}
             className={`sample ${id}`}
             type="button"
+            disabled={disabled}
             data-example={id}
             onClick={() => choose(id)}
           >

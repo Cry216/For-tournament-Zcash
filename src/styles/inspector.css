@@ -630,3 +630,33 @@ input:focus,
     font-size: 13px;
   }
 }
+
+/* Keep the two primary demo actions visible before the long input form. */
+.quick-examples {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.quick-examples .sample {
+  min-height: 48px;
+  padding: 9px 12px;
+}
+.quick-examples .sample:disabled {
+  opacity: 0.62;
+}
+@media (max-width: 640px) {
+  .quick-examples .example-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .quick-examples .sample {
+    align-items: center;
+    gap: 6px;
+  }
+  .quick-examples .sample strong {
+    font-size: 13px;
+  }
+  .quick-examples .sample-icon,
+  .quick-examples .sample .go {
+    display: none;
+  }
+}

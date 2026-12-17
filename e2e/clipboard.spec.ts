@@ -4,6 +4,7 @@ import { examples } from '../src/examples.ts';
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Enter details', exact: true }).click();
   await page.getByLabel('Paste a ZIP-321 payment link').fill(examples.match.request);
   await page
     .getByLabel('Recipient address')

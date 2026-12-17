@@ -46,7 +46,7 @@ test('equal total with a second recipient fails, exposes both differences and ex
   });
   await button(page, 'New inspection').click();
   await expect(payment(page)).toHaveValue('');
-  await expect(page.getByLabel('Recipient address')).toHaveValue('');
+  await expect(page.getByLabel('Invoice link')).toHaveValue('');
 });
 
 test('manual invoice compares the memo and a single zatoshi. A missing reference never matches', async ({
@@ -58,7 +58,8 @@ test('manual invoice compares the memo and a single zatoshi. A missing reference
   await submit(page);
   await expect(page.getByRole('heading', { name: 'Request decoded' })).toBeVisible();
   await button(page, 'Add an invoice').click();
-  await expect(page.getByLabel('Recipient address')).toBeFocused();
+  await expect(page.getByLabel('Invoice link')).toBeFocused();
+  await button(page, 'Enter details').click();
   await page.getByLabel('Recipient address').fill(address);
   await page.getByPlaceholder('0.00').fill('0.05');
   await page.getByPlaceholder('Optional text').fill('INV-042');
@@ -78,6 +79,7 @@ test('a multiline paste in any single line field must never silently join the li
   page,
 }) => {
   await payment(page).fill(examples.match.request);
+  await button(page, 'Enter details').click();
   for (const field of [
     page.getByPlaceholder('0.00'),
     page.getByLabel('Recipient address'),
