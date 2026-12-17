@@ -1,0 +1,40 @@
+{
+  "schema": "librustzcash-producer-brief/v1",
+  "network": "testnet",
+  "provenance": {
+    "kind": "synthetic acceptance brief, not copied from consumer ledger",
+    "receiverCommit": "f76de74ac483b9c75dbbfa1ffc40ca170a0892be",
+    "receiverSource": "vectors/valid/spec-examples.json#spec_valid_multi_recipient",
+    "reuses": "addresses only"
+  },
+  "orders": [
+    {
+      "id": "QA-204",
+      "payments": [
+        {
+          "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+          "amountZat": 9876543,
+          "memoUtf8": "QA receipt batch"
+        },
+        {
+          "address": "tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+          "amountZat": 1000000
+        }
+      ]
+    },
+    {
+      "id": "QA-205",
+      "payments": [
+        {
+          "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+          "amountZat": 9999999,
+          "memoUtf8": "QA receipt batch"
+        },
+        {
+          "address": "tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+          "amountZat": 1000000
+        }
+      ]
+    }
+  ]
+}
