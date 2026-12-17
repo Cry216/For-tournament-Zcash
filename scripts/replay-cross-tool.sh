@@ -159,8 +159,9 @@ verify_registry_archives "$work/prepared-cargo"
 run="$(mktemp -d "$work/offline-run-XXXXXXXX")"
 mkdir -p -- "$run/tmp" "$run/cargo-home/registry"
 unpack_toolchain "$run/toolchain"
-# Copy checked archives/index only, not previously extracted dependency source.
-cp -a -- "$work/prepared-cargo/registry/cache" "$work/prepared-cargo/registry/index" "$run/cargo-home/registry/"
+# Copy checked archives/index only, keeping modes and symlinks, not owner/group.
+cp -RP --preserve=mode -- \
+  "$work/prepared-cargo/registry/cache" "$work/prepared-cargo/registry/index" "$run/cargo-home/registry/"
 export PATH="$run/toolchain/bin:$PATH" TMPDIR="$run/tmp"
 export CARGO_HOME="$run/cargo-home" CARGO_TARGET_DIR="$run/target" CARGO_NET_OFFLINE=true
 "$run/toolchain/bin/rustc" --version
