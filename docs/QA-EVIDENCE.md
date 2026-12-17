@@ -1,5 +1,7 @@
 # Verification evidence by build
 
+For the current reviewed bundle and exact no-build path, see the [current evidence index](evidence/README.md). The table below describes earlier builds; its browser evidence does not transfer to a different HTML hash.
+
 The application is identified by the full SHA-256 of `release/ZecGuard.html`. Each receipt names the source commit actually checked. A later documentation-only commit has a different Git SHA even when the HTML is identical. A result for different HTML bytes does not carry over.
 
 | Source checked | Portable HTML SHA-256 | What was actually tested |

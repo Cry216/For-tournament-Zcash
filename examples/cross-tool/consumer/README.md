@@ -25,6 +25,8 @@ The [consumer test](../../../tests/consumer-gate.test.ts) starts in a fresh dire
 | QA-204 | Not supplied | 2 / missing reference |
 | QA-204 | QA-206 (no corresponding row) | 2 / invalid reference |
 
+The real CLI returned exit 3 when tested directly with no invoice. The consumer always requires and exports a reference; the wrapper's defensive branch for an unexpected exit 3 was not exercised by the five rows above.
+
 Both ordinary PNGs independently decoded to valid requests in the [cross-tool evidence](../../../docs/evidence/cross-tool-proof.md). The extra operation proved here is a fail-closed release step driven by an order ID and an existing structured export, without a human having to compose the reference URI. Of one staged mispairing, one was blocked; the two right-order controls were not blocked. This does not measure a merchant's workflow, production reliability, market demand or time savings.
 
 Run the tested local gate exercise from ZecGuard:

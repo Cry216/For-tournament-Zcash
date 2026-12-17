@@ -4,11 +4,11 @@ No video or submission has been posted. Confirm the participant's public name, f
 
 ## Judge path (about one minute)
 
-On GitHub, open release/ZecGuard.html at the version submitted. Click **Download raw file**, then open the downloaded HTML in Chrome. Scroll to **Try an example** and select **Extra recipient**. The two totals are 0.05 ZEC, but the recipients differ. Select **Matching invoice** for the positive control. No npm or wallet is needed for this route.
+On GitHub, open release/ZecGuard.html at the version submitted. Click **Download raw file**, then open the downloaded HTML in Chrome. Click **Try testnet examples**, or scroll to **Try an example**, then select **Extra recipient**. The two totals are 0.05 ZEC, but the recipients differ. Select **Matching invoice** for the positive control. No npm or wallet is needed for this route.
 
 ## Record one example (about 2 minutes, maximum 3)
 
-Before recording, download invoice.txt, match.png and split.png from Developer kit or the repository. Use only the test data, close private tabs, and enlarge the app enough for the amounts to be readable. These three files are from the packaged demo. The separate 0.08/0.12 staging rehearsal is not part of this recording.
+Before recording, download invoice.txt, match.png and split.png from Developer kit or the repository. Use only the test data, close private tabs, and enlarge the app enough for the amounts to be readable. These three files are from the packaged demo. The staged checkout rehearsal and the cross-tool proof are separate from this recording. The 0.05 ZEC controls and fixture bytes used by this storyboard are unchanged from the earlier docs candidate; the new first-screen shortcut is optional.
 
 | Aim | On screen | Suggested English |
 | --- | --- | --- |
@@ -34,5 +34,5 @@ The [organizer FAQ](https://buildz.cash/#faqs) and [official Luma listing](https
 
 The README screenshot is a direct crop of the result panels from the tracked offline HTML. No graphical changes were made. Chrome Headless Shell 160.0.8195.19 opened the existing file in an offline context, without npm installation or a checkout build. The screenshot uses public synthetic split.png and invoice.txt, and selected Testnet. The only visible address is public testnet fixture data. No personal data or wallet access was used. Both totals were 0.05 ZEC, the report showed two differences, and the browser made no HTTP(S) requests.
 
-- Portable HTML SHA-256: f395dcaacf9bb47f38304475071f2ee31fd3cb92c59725defdd55aee36d0f501
+- Portable HTML SHA-256: 16cdb8f48aa1de461b0cc290d7da90b1ccc747dc0e10197a37d131b015f3ab67
 - [Screenshot](evidence/media/testnet-invoice-mismatch.png) SHA-256: b459240388ad36f523445a21e8538c63f90ba4e2d7e1d81729c8f962d1b9c8f0

@@ -121,8 +121,9 @@ function compareInCli(zecguard, request, expected) {
   if (child.error || child.signal || child.stderr !== '') return decision(2, 'inspector-unavailable');
   const report = JSON.parse(child.stdout);
   if (report.schema !== 'zecguard/v1') return decision(2, 'unexpected-inspector-report');
-  const warnings = Array.isArray(report.warnings) ? report.warnings : [];
-  if (!warnings.every((warning) => allowedWarnings.has(warning))) {
+  if (child.status === 2 && report.status === 'invalid') return decision(2, 'invalid');
+  const { warnings } = report;
+  if (!Array.isArray(warnings) || !warnings.every((warning) => allowedWarnings.has(warning))) {
     return decision(2, 'unexpected-inspector-report');
   }
   if (
@@ -137,7 +138,6 @@ function compareInCli(zecguard, request, expected) {
       return decision(1, 'mismatch', differences, warnings);
     }
   }
-  if (child.status === 2 && report.status === 'invalid') return decision(2, 'invalid');
   if (child.status === 3 && report.status === 'inspected') return decision(3, 'not-compared', [], warnings);
   return decision(2, 'unexpected-inspector-report');
 }
