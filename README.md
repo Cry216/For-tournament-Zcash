@@ -2,24 +2,27 @@
 
 **Developer Tools & Infrastructure · Zcash Build Weekend Kazakhstan 2026**
 
-An offline checkout QA tool. A Zcash QR can show the correct total but request money for the wrong recipient. ZecGuard compares the actual PNG or ZIP-321 link with a separately trusted invoice and shows what changed before a release.
+A Zcash checkout QR can request the right total and still list an extra recipient who is not on the invoice. ZecGuard lets a developer catch that before release: it compares the Zcash payment request with an invoice from a separate, trusted source. It works offline and does not send a payment.
+
+**[Watch or download the demo](docs/demo/zecguard-demo.mp4)** · 1 min 06 sec · Ismail's narration with English captions.
 
 ## Try it in under a minute (no install)
 
-1. On GitHub, open [release/ZecGuard.html](release/ZecGuard.html) in the revision you are reviewing. Click **Download raw file** (the download arrow) and save it as **ZecGuard.html**.
-2. Open the downloaded file in Chrome. No Node, npm, server, wallet, account, or internet connection is needed after download.
-3. At the top, click **Extra recipient**: both totals are **0.05 ZEC**, but the result is **Invoice mismatch**. Click **Matching invoice** for the positive control. **Back to my inputs** restores your form without replacing it with the example.
+1. On GitHub, open [release/ZecGuard.html](release/ZecGuard.html). Click **Download raw file** (the down arrow).
+2. Open the downloaded **ZecGuard.html** in Chrome. You can disconnect now. No npm, server, account or wallet is needed.
+3. Click **Matching invoice**. The report says **Invoice matches**: one address, 0.05 ZEC.
+4. Click **Back to my inputs**, then **Extra recipient**. The report says **Invoice mismatch**. The total is still 0.05 ZEC, but the QR requests 0.04 for the first address and 0.01 for another. These are test data; no money moves.
 
 ![Actual offline testnet result: both totals are 0.05 ZEC; ZecGuard flags a changed amount and an extra recipient.](docs/evidence/media/testnet-invoice-mismatch.png)
 
 ## 1. Team
 
-- **Name:** Awaiting the participant's confirmation for the submitted version.
-- **Role:** Solo participant. Chose the checkout QA problem and example, directed the build and reviews, and is responsible for the presentation and submission.
+- **Name:** Ismail
+- **Role:** Solo participant. Ismail chose the checkout problem and demo, directed the build and reviews, and recorded the narration.
 
-**Pre-event work:** The prototype, autonomous HTML, CLI, synthetic examples, automated checks and checkout rehearsal were prepared before Build Weekend. This draft does not claim work performed during the event.
+**Pre-event work:** The prototype, standalone HTML, CLI, synthetic examples, automated checks and checkout rehearsal were prepared before Build Weekend. They are not being claimed as work done during the event.
 
-**AI and reuse:** OpenAI Codex generated substantial parts of the design, code, tests and documentation under the participant's direction. The participant chose the workflow and priorities. ZecGuard reuses a ZIP-321 library, ZXing and other packages, and published ZecDev vectors. See [third-party and license notices](licenses/README.md) and the [vectors' MIT license](tests/vectors/LICENSE). Notices are bundled in the standalone HTML.
+**AI and reuse:** Under Ismail's direction, OpenAI Codex generated substantial parts of the design, implementation, tests and documentation. AI tools also helped with the screen capture, video editing and captions. ZecGuard reuses a ZIP-321 library, ZXing and other packages, and published ZecDev vectors. See [third-party and license notices](licenses/README.md) and the [vectors' MIT license](tests/vectors/LICENSE). Notices are bundled in the standalone HTML.
 
 ## 2. Project Description
 
@@ -63,7 +66,7 @@ For the bundled test data, request **match.png** matches **invoice.txt**. **spli
     npm run verify:judge
     npm run test:offline
 
-The first command checks all four CLI outcomes and exact redacted JSON. The second opens the built portable file offline in a locally installed supported Chrome/Chromium. See the [current evidence](docs/evidence/README.md), [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks), the [Rust/Segno replay without preinstalled Rust](docs/evidence/cross-tool-proof.md#replay-without-preinstalled-rust), and the [staged checkout check](examples/cross-tool/consumer/README.md).
+The first command checks all four CLI outcomes and exact redacted JSON. The second opens the built portable file offline in a locally installed supported Chrome/Chromium. See [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks), the [Rust/Segno replay without preinstalled Rust](docs/evidence/cross-tool-proof.md#replay-without-preinstalled-rust), and the [staged checkout check](examples/cross-tool/consumer/README.md).
 
 ## 7. Project Limitations
 
@@ -75,5 +78,6 @@ The first command checks all four CLI outcomes and exact redacted JSON. The seco
 ## 8. Demo
 
 - **Application:** [Download the ready-to-open HTML](release/ZecGuard.html) using the GitHub file view as described above. No hosted version is required.
-- **Telegram demo video:** Pending the participant's posting and confirmed URL. Nothing has been submitted.
-- [Recording and submission checklist](docs/SUBMISSION-HANDOFF.md).
+- **Video:** Use the captioned MP4 at the top of this page. If GitHub does not play it in your browser, click **Download raw file** on the video page and open it locally.
+- **Repository:** [Cry216/For-tournament-Zcash](https://github.com/Cry216/For-tournament-Zcash). The Telegram submission post is still pending. The entry form needs the Telegram post link and the full 40-character SHA of the published submission commit.
+- [Recording and submission checklist (preparation notes)](docs/SUBMISSION-HANDOFF.md).
