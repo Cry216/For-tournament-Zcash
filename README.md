@@ -4,7 +4,7 @@
 
 A Zcash checkout QR can request the right total and still list an extra recipient who is not on the invoice. ZecGuard lets a developer catch that before release: it compares the Zcash payment request with an invoice from a separate, trusted source. It works offline and does not send a payment.
 
-**[Watch or download the demo](docs/demo/zecguard-demo.mp4)** · 1 min 06 sec · Ismail's narration with English captions.
+**[Watch or download the demo](docs/demo/zecguard-demo.mp4)** · 59 sec · Ismail's narration with English captions.
 
 ## Try it in under a minute (no install)
 
@@ -78,6 +78,6 @@ The first command checks all four CLI outcomes and exact redacted JSON. The seco
 ## 8. Demo
 
 - **Application:** [Download the ready-to-open HTML](release/ZecGuard.html) using the GitHub file view as described above. No hosted version is required.
-- **Video:** Use the captioned MP4 at the top of this page. If GitHub does not play it in your browser, click **Download raw file** on the video page and open it locally.
+- **Video:** Use the captioned MP4 at the top of this page. If GitHub does not play the MP4, click **View raw** (or **Download raw file**), then open the downloaded video.
 - **Repository:** [Cry216/For-tournament-Zcash](https://github.com/Cry216/For-tournament-Zcash). The Telegram submission post is still pending. The entry form needs the Telegram post link and the full 40-character SHA of the published submission commit.
 - [Recording and submission checklist (preparation notes)](docs/SUBMISSION-HANDOFF.md).
