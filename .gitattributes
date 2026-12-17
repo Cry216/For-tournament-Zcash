@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.wasm binary
+*.mp4 binary
+tests/vectors/** -text
+# Preserve upstream notices and the fixture report as received.
+tests/vectors/oracle-report.md whitespace=-blank-at-eof
+licenses/emscripten.txt whitespace=-blank-at-eof,-blank-at-eol

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "spec_invalid_memo_on_transparent_address",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_6: a memo attached to a transparent (index 0) address is invalid, even though a second, shielded payment (index 1) also carries a memo.",
+    "uri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&memo=eyAia2V5IjogIlRoaXMgaXMgYSBKU09OLXN0cnVjdHVyZWQgbWVtby4iIH0&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789&memo.1=VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+    "network": "test",
+    "error": "transparentMemo",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "spec_invalid_zero_valued_transparent_output",
+    "description": "Required coverage vector: a zero-valued output to a transparent address is disallowed by Zcash consensus rules (PaymentError::ZeroValuedTransparentOutput / Zip321Error::ZeroValuedTransparentOutput).",
+    "uri": "zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=0",
+    "network": "test",
+    "error": "zeroValuedTransparentOutput",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

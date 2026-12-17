@@ -1,0 +1,137 @@
+[
+  {
+    "name": "invalid_empty_string",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_0: the empty string is not a valid ZIP-321 URI (it does not even carry the required 'zcash:' prefix). Contrast with the valid 'zcash:' and 'zcash:?' forms.",
+    "uri": "",
+    "network": "test",
+    "error": "parseError",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_missing_base_address",
+    "description": "ZIP-321 spec Invalid Examples #1 / lib.rs invalid_1: missing a payment address at the empty paramindex (index 0), even though amount=/address.1=/amount.1= are all present.",
+    "uri": "zcash:?amount=3491405.05201255&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=5740296.87793245",
+    "network": "test",
+    "error": "recipientMissing",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_missing_indexed_address",
+    "description": "ZIP-321 spec Invalid Examples #2 / lib.rs invalid_2: missing 'address.1=' even though 'amount.1=' and 'address.2=' are present.",
+    "uri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=1&amount.1=2&address.2=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+    "network": "test",
+    "error": "recipientMissing",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_paramindex_leading_zero",
+    "description": "ZIP-321 spec Invalid Examples #3 / lib.rs invalid_3: 'address.0=' and 'amount.0=' are not permitted; paramindex MUST NOT have leading zeros (the empty paramindex, not '.0', denotes payment index 0).",
+    "uri": "zcash:?address.0=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.0=2",
+    "network": "test",
+    "error": "invalidParamIndex",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_duplicate_amount",
+    "description": "ZIP-321 spec Invalid Examples #4a / lib.rs invalid_4: duplicate 'amount=' field at the empty paramindex.",
+    "uri": "zcash:?amount=1.234&amount=2.345&address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+    "network": "test",
+    "error": "duplicateParameter",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_duplicate_indexed_amount",
+    "description": "ZIP-321 spec Invalid Examples #4b / lib.rs invalid_5: duplicate 'amount.1=' field at paramindex 1.",
+    "uri": "zcash:?amount.1=1.234&amount.1=2.345&address.1=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+    "network": "test",
+    "error": "duplicateParameter",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_paramindex_too_large",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_10: paramindex '10000' exceeds the 4-digit / 0..9999 limit on payment indices.",
+    "uri": "zcash:?amount.10000=1.23&address.10000=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+    "network": "test",
+    "error": "invalidParamIndex",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_unrecognized_req_param",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_12: an unrecognized 'req-' prefixed parameter ('req-unknown=x') MUST cause the entire URI to be considered invalid, per Forward Compatibility rules.",
+    "uri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.45&req-unknown=x",
+    "network": "test",
+    "error": "unknownRequiredParameter",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_percent_encoded_amount",
+    "description": "ZIP-321 spec Invalid Examples (percent-encoding trio, line 1): percent-encoding is only permitted in qchar productions (label/message/otherparam values), not in amount values. 'amount=1%30' must be rejected.",
+    "uri": "zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=1%30",
+    "network": "test",
+    "error": "amountInvalid",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_percent_encoded_param_name",
+    "description": "ZIP-321 spec Invalid Examples (percent-encoding trio, line 2): percent-encoding is not permitted in parameter names. '%61mount=1' (percent-encoded 'a') must be rejected.",
+    "uri": "zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?%61mount=1",
+    "network": "test",
+    "error": "parseError",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_percent_encoded_address",
+    "description": "ZIP-321 spec Invalid Examples (percent-encoding trio, line 3): percent-encoding is not permitted within the zcashaddress production. '%74mEZ...' (percent-encoded 't') must be rejected.",
+    "uri": "zcash:%74mEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=1",
+    "network": "test",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_authority_double_slash",
+    "description": "ZIP-321 spec Invalid Examples: 'zcash://' is invalid because the grammar does not allow '//'; ZIP-321 URIs are not hierarchical URIs and have no authority component.",
+    "uri": "zcash://tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=1",
+    "network": "test",
+    "error": "invalidURI",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_req_asset_two_recipients_flattened",
+    "description": "Spec req-asset example with two recipients, flattened to one line. NOTE: the spec's utest1... example addresses are fabricated and fail bech32m checksum verification, so parsers reject the leading address param before evaluating req-asset; see req_asset_with_valid_ua for the pure req-asset rejection case.",
+    "uri": "zcash:?address=utest1qpsw0d7s6e5t7dv8x8yyw5e4v4jh8p5kux6g5v4kthh0nngwh2c5ue2x8p3wxy7qsqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7egr7p&req-asset=AEcnAAAAAAAAAADerb7v3q2-796tvu_erb7v3q2-796tvu_erb7v3q2-7xEiM0RVZneImQCqu8zd7v8AESIzRFVmd4iZqrvM3e7_&address.1=utest1qplk9cnv5u2r0z8a3g7yyjv4x3v5h4d0nx3uq36zj2u4p6h9ty4g8r9xk2q0d2n7qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq4u3aq&req-asset.1=AJAIAwAAAAAAADerb7v3q2-796tvu_erb7v3q2-796tvu_erb7v3q2-7xEiM0RVZneImQCqu8zd7v8AESIzRFVmd4iZqrvM3e7_",
+    "network": "test",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_req_asset_sapling_multi_issue",
+    "description": "ZIP-321 Custom Assets 'Invalid Examples' block, flattened from its 3-line wrapped form in zip-0321.rst into a single line. The spec calls out three independent reasons this is invalid (Sapling receivers cannot carry Custom Asset payments; the req-asset value has non-base64url characters '@'/'!'; amount and req-asset are mutually exclusive at the same paramindex). The librustzcash reference oracle rejects it uniformly for the simpler reason that it does not recognize 'req-asset' at all.",
+    "uri": "zcash:?address=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount=5&req-asset=not@valid!chars",
+    "network": "test",
+    "error": "unknownRequiredParameter",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_req_asset_with_valid_ua",
+    "description": "req-asset (ZSA, ZIP-227) with a checksum-valid mainnet UA from zcash-test-vectors unified_address.json row 0: the address is fine, so rejection must come from the unrecognized required parameter.",
+    "uri": "zcash:u1l8xunezsvhq8fgzfl7404m450nwnd76zshscn6nfys7vyz2ywyh4cc5daaq0c7q2su5lqfh23sp7fkf3kt27ve5948mzpfdvckzaect2jtte308mkwlycj2u0eac077wu70vqcetkxf?req-asset=AEcnAAAAAAAAAADerb7v3q2-796tvu_erb7v3q2-796tvu_erb7v3q2-7xEiM0RVZneImQCqu8zd7v8AESIzRFVmd4iZqrvM3e7_",
+    "network": "main",
+    "error": "unknownRequiredParameter",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

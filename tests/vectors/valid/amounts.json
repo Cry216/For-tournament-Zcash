@@ -1,0 +1,222 @@
+[
+  {
+    "name": "amount_just_below_max_money",
+    "description": "lib.rs test_zip321_spec_valid_examples valid_3: amount just less than MAX_MONEY (20999999.99999999 ZEC).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=20999999.99999999",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 2099999999999999,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=20999999.99999999",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_max_money",
+    "description": "lib.rs test_zip321_spec_valid_examples valid_4: amount exactly MAX_MONEY (21000000 ZEC).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=21000000",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 2100000000000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=21000000",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_leading_zeros_050",
+    "description": "ZIP-321 ZEC Transfer Amount rules: 'amount=050' is treated as 50 ZEC (leading zeros in the whole number are ignored). Constructed vector reusing the spec/lib.rs Sapling test address.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=050",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 5000000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=50",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_leading_and_trailing_zeros_00_500",
+    "description": "ZIP-321 ZEC Transfer Amount rules: 'amount=00.500' is treated as 0.5 ZEC (leading zeros in the whole number and trailing zeros in the decimal fraction are both ignored).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=00.500",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 50000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.5",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_one_with_empty_message",
+    "description": "Required coverage vector: amount=1 combined with an empty message= param. Derived from lib.rs test_zip321_parse_empty_message (fragment 'message=' decodes to Param::Message(\"\")).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&message=",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": null,
+        "label": null,
+        "message": "",
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&message=",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_parse_simple_large_decimal",
+    "description": "lib.rs test_zip321_parse_simple: a large decimal-fraction amount (3768769.02796286 ZEC) paired with an empty message, on the ztestsapling1n65... address used by that test and test_zip321_parse_no_query_params.",
+    "uri": "zcash:ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k?amount=3768769.02796286&message=",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k",
+        "amountZat": 376876902796286,
+        "memoBase64": null,
+        "label": null,
+        "message": "",
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k?amount=3768769.02796286&message=",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_roundtrip_1_zat",
+    "description": "Derived (not a literal source URI) from lib.rs test_zip321_roundtrip_simple_amounts, which checks that 1 zatoshis round-trips through render::amount_str/parse_amount as '0.00000001'. Constructed here as a full request URI against the spec/lib.rs Sapling test address for corpus coverage.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.00000001",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 1,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.00000001",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_roundtrip_1000_zat",
+    "description": "Derived (not a literal source URI) from lib.rs test_zip321_roundtrip_simple_amounts, which checks that 1000 zatoshis round-trips through render::amount_str/parse_amount as '0.00001'. Constructed here as a full request URI against the spec/lib.rs Sapling test address for corpus coverage.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.00001",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 1000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.00001",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_roundtrip_100000_zat",
+    "description": "Derived (not a literal source URI) from lib.rs test_zip321_roundtrip_simple_amounts, which checks that 100000 zatoshis round-trips through render::amount_str/parse_amount as '0.001'. Constructed here as a full request URI against the spec/lib.rs Sapling test address for corpus coverage.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.001",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=0.001",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_roundtrip_100000000_zat",
+    "description": "Derived (not a literal source URI) from lib.rs test_zip321_roundtrip_simple_amounts, which checks that 100000000 zatoshis round-trips through render::amount_str/parse_amount as '1'. Constructed here as a full request URI against the spec/lib.rs Sapling test address for corpus coverage.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "amount_roundtrip_100000000000_zat",
+    "description": "Derived (not a literal source URI) from lib.rs test_zip321_roundtrip_simple_amounts, which checks that 100000000000 zatoshis round-trips through render::amount_str/parse_amount as '1000'. Constructed here as a full request URI against the spec/lib.rs Sapling test address for corpus coverage.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1000",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1000",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

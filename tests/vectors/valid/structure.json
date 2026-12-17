@@ -1,0 +1,107 @@
+[
+  {
+    "name": "structure_empty_request",
+    "description": "lib.rs test_zip321_spec_valid_examples valid_0 (first form): 'zcash:' with no address and no query parses to an empty payment request.",
+    "uri": "zcash:",
+    "network": "test",
+    "payments": [],
+    "canonicalUri": "zcash:",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "structure_empty_request_query_marker",
+    "description": "lib.rs test_zip321_spec_valid_examples valid_0 (second form): 'zcash:?' also parses to an empty payment request.",
+    "uri": "zcash:?",
+    "network": "test",
+    "payments": [],
+    "canonicalUri": "zcash:",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "structure_single_address_no_query_params",
+    "description": "lib.rs test_zip321_parse_no_query_params: a bare 'zcash:<sapling-address>' with no query string at all parses as a single payment with no amount/memo/label/message.",
+    "uri": "zcash:ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k",
+        "amountZat": null,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling1n65uaftvs2g7075q2x2a04shfk066u3lldzxsrprfrqtzxnhc9ps73v4lhx4l9yfxj46sl0q90k",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "structure_index_gap_only_address_5",
+    "description": "Required coverage vector (judgment call): only address.5=/amount.5= are present; there is no empty-paramindex (index 0) address or params at all. ZIP-321 URI Semantics states paramindex values 'need not be sequential', and TransactionRequest::from_uri has no invariant requiring index 0 to be present -- it only requires that indices WITH non-address params also have a matching address at the same index (which index 5 does). Included with oracleSkip=false; flag for oracle adjudication if wrong.",
+    "uri": "zcash:?address.5=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.5=1",
+    "network": "test",
+    "payments": [
+      {
+        "index": 5,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:?address.5=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.5=1",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "structure_unknown_param_preserved",
+    "description": "Required coverage vector: an unrecognized, non-'req-' parameter ('future-param') must be preserved/ignored per ZIP-321 Forward Compatibility rules, not cause rejection. Decoded value is percent-decoded per the 'otherparam' qchar grammar.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&future-param=hello%20world",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": [
+          [
+            "future-param",
+            "hello world"
+          ]
+        ]
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&future-param=hello%20world",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "structure_empty_memo_on_sapling",
+    "description": "Required coverage vector: 'memo=' with an empty value on a Sapling address decodes to a zero-length memo, which is valid (MemoBytes::from_bytes accepts an empty byte slice, padded to 512 bytes). Do not confuse with an omitted memo (memoBase64 would be null there; here it is the empty string).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": "",
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

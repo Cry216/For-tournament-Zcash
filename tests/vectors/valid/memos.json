@@ -1,0 +1,42 @@
+[
+  {
+    "name": "memo_json_structured",
+    "description": "lib.rs test_zip321_memos m_json content ('{ \"key\": \"This is a JSON-structured memo.\" }'). The base64url memo value is copied verbatim from the invalid_6 fixture in lib.rs (there attached to a transparent address, which is invalid); here it is attached to a shielded Sapling address, which is valid.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=eyAia2V5IjogIlRoaXMgaXMgYSBKU09OLXN0cnVjdHVyZWQgbWVtby4iIH0",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": "eyAia2V5IjogIlRoaXMgaXMgYSBKU09OLXN0cnVjdHVyZWQgbWVtby4iIH0",
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=eyAia2V5IjogIlRoaXMgaXMgYSBKU09OLXN0cnVjdHVyZWQgbWVtby4iIH0",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "memo_unicode_standalone",
+    "description": "lib.rs test_zip321_memos m_unicode content ('This is a unicode memo ✨🦄🏆🎉'), isolated as a single-payment request. The base64url value is copied verbatim from spec/lib.rs valid_2 (memo.1).",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": "VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

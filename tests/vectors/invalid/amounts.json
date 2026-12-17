@@ -1,0 +1,56 @@
+[
+  {
+    "name": "invalid_amount_exceeds_i64",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_7: amount component (9223372036854775808 = i64::MAX + 1) overflows during parsing arithmetic.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=9223372036854775808",
+    "network": "test",
+    "error": "amountExceededSupply",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_amount_overflow_wraps_positive",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_7a: amount component (18446744073709551624) is documented as wrapping into a valid small positive i64 in some naive implementations, but must still be rejected by a conformant parser.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=18446744073709551624",
+    "network": "test",
+    "error": "amountExceededSupply",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_amount_exceeds_max_money",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_8: amount component (21000000.00000001 ZEC) is one zatoshi over MAX_MONEY.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=21000000.00000001",
+    "network": "test",
+    "error": "amountExceededSupply",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_amount_negative",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_9: a negative amount ('-1') is not representable by the amountparam grammar (1*DIGIT [ \".\" 1*8DIGIT ]) and must be rejected.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=-1",
+    "network": "test",
+    "error": "amountInvalid",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_amount_trailing_decimal_point",
+    "description": "lib.rs test_zip321_spec_invalid_examples invalid_11: bad amount format, 'amount=123.' has a decimal point but no fractional digits; both the whole number and decimal fraction MUST be nonempty per spec.",
+    "uri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.",
+    "network": "test",
+    "error": "amountInvalid",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_amount_leading_decimal_point",
+    "description": "ZIP-321 ZEC Transfer Amount rules explicitly list 'amount=.5' as invalid (the whole number part MUST be nonempty). Constructed vector using the spec/lib.rs transparent test address.",
+    "uri": "zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU?amount=.5",
+    "network": "test",
+    "error": "amountInvalid",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

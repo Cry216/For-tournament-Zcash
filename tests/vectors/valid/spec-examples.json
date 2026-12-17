@@ -1,0 +1,71 @@
+[
+  {
+    "name": "spec_valid_single_sapling_amount_memo_message",
+    "description": "ZIP-321 spec Valid Examples #1 / lib.rs test_zip321_spec_valid_examples valid_1: single Sapling recipient with amount, base64url memo, and percent-encoded message.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 100000000,
+        "memoBase64": "VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg",
+        "label": null,
+        "message": "Thank you for your purchase",
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "spec_valid_multi_recipient",
+    "description": "ZIP-321 spec Valid Examples #2 / lib.rs test_zip321_spec_valid_examples valid_2: one transparent + one Sapling recipient, the Sapling payment carrying a unicode memo.",
+    "uri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789&memo.1=VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+    "network": "test",
+    "payments": [
+      {
+        "index": 0,
+        "address": "tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+        "amountZat": 12345600000,
+        "memoBase64": null,
+        "label": null,
+        "message": null,
+        "other": []
+      },
+      {
+        "index": 1,
+        "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+        "amountZat": 78900000,
+        "memoBase64": "VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+        "label": null,
+        "message": null,
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:?address=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU&amount=123.456&address.1=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.1=0.789&memo.1=VGhpcyBpcyBhIHVuaWNvZGUgbWVtbyDinKjwn6aE8J-PhvCfjok",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "spec_valid_regtest_example",
+    "description": "lib.rs test_zip321_spec_regtest_valid_examples valid_1: same amount/memo/message payload as the mainnet/testnet spec example 1, but addressed to a regtest Sapling address.",
+    "uri": "zcash:zregtestsapling1qqqqqqqqqqqqqqqqqqcguyvaw2vjk4sdyeg0lc970u659lvhqq7t0np6hlup5lusxle7505hlz3?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase",
+    "network": "regtest",
+    "payments": [
+      {
+        "index": 0,
+        "address": "zregtestsapling1qqqqqqqqqqqqqqqqqqcguyvaw2vjk4sdyeg0lc970u659lvhqq7t0np6hlup5lusxle7505hlz3",
+        "amountZat": 100000000,
+        "memoBase64": "VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg",
+        "label": null,
+        "message": "Thank you for your purchase",
+        "other": []
+      }
+    ],
+    "canonicalUri": "zcash:zregtestsapling1qqqqqqqqqqqqqqqqqqcguyvaw2vjk4sdyeg0lc970u659lvhqq7t0np6hlup5lusxle7505hlz3?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  }
+]

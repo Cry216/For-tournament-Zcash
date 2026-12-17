@@ -1,0 +1,56 @@
+[
+  {
+    "name": "invalid_address_sapling_bad_checksum",
+    "description": "Sapling testnet address from spec/lib.rs (ztestsapling10yy2...) with its last character changed within the bech32 charset ('z' -> 'q'), corrupting the bech32 checksum. Bech32's BCH-based checksum guarantees detection of any single-character substitution.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2keq",
+    "network": "test",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_address_unified_mainnet_bad_checksum",
+    "description": "Mainnet unified address from zcash-test-vectors/test-vectors/zcash/unified_address.json (entry index 2, field 'unified_addr') with its last character changed within the bech32 charset ('f' -> 'q'), corrupting the bech32m checksum.",
+    "uri": "zcash:u1l8xunezsvhq8fgzfl7404m450nwnd76zshscn6nfys7vyz2ywyh4cc5daaq0c7q2su5lqfh23sp7fkf3kt27ve5948mzpfdvckzaect2jtte308mkwlycj2u0eac077wu70vqcetkxq",
+    "network": "main",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_address_transparent_bad_checksum",
+    "description": "Transparent testnet address from spec/lib.rs (tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU) with its last character changed within the base58 alphabet ('U' -> '1', avoiding 0/O/I/l), corrupting the Base58Check checksum.",
+    "uri": "zcash:tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovp1",
+    "network": "test",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_address_sapling_mixed_case",
+    "description": "Sapling testnet address from spec/lib.rs (ztestsapling10yy2...) with the first 3 characters after the hrp+separator uppercased ('0yy' -> '0YY'). Bech32 forbids mixing uppercase and lowercase within a single encoded string.",
+    "uri": "zcash:ztestsapling10YY2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+    "network": "test",
+    "error": "invalidAddress",
+    "oracleSkip": false,
+    "oracleSkipReason": null
+  },
+  {
+    "name": "invalid_address_sapling_wrong_network",
+    "description": "The exact valid testnet Sapling address from spec/lib.rs (ztestsapling10yy2...), asserted against network 'main'. The address string itself is well-formed and its checksum is valid.",
+    "uri": "zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+    "network": "main",
+    "error": "invalidAddress",
+    "oracleSkip": true,
+    "oracleSkipReason": "librustzcash zip321 parses addresses network-agnostically; network enforcement is a consumer-library requirement"
+  },
+  {
+    "name": "invalid_address_sprout_mainnet",
+    "description": "A known-good mainnet Sprout address (provided address, not from the corpus's normal source set). ZIP-321 explicitly states Sprout addresses MUST NOT be supported in payment requests.",
+    "uri": "zcash:zcU1Cd6zYyZCd2VJF8yKgmzjxdiiU1rgTTjEwoN1CGUWCziPkUTXUjXmX7TMqdMNsTfuiGN1jQoVN4kGxUR4sAPN4XZ7pxb",
+    "network": "main",
+    "error": "invalidAddress",
+    "oracleSkip": true,
+    "oracleSkipReason": "reference ZcashAddress accepts sprout; ZIP-321 forbids it -- consumer libraries must reject"
+  }
+]

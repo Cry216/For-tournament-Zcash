@@ -1,0 +1,28 @@
+{
+  "files": {
+    "includes": [
+      "src/**",
+      "tests/*.ts",
+      "e2e/**",
+      "scripts/**",
+      "*.ts",
+      "index.html",
+      "package.json",
+      "tsconfig.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "all" } },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "overrides": [
+    {
+      "includes": ["src/styles/*.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    }
+  ]
+}
