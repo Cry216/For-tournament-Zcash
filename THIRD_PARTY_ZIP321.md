@@ -5,7 +5,7 @@ The files under [tests/vectors](tests/vectors/) are unmodified copies from the
 The [MIT license](tests/vectors/LICENSE) is included. The eight files from
 upstream `vectors/{valid,invalid}` retain their original names. The
 [schema](tests/vectors/schema/vector-schema.md) and [oracle report](tests/vectors/oracle-report.md)
-describe the upstream corpus. The separate Rust check below is reproducible from this repository.
+describe the upstream corpus. The separate Rust check below is reproducible from this repository. See the [latest runner scope and external interoperability limits](docs/evidence/zip321-interop.md) for what was actually run.
 
 ## Reproduce the comparison
 

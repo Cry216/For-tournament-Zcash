@@ -13,7 +13,7 @@ The comparison uses two separate inputs: the checkout QR and the reference invoi
 1. Run `npm ci` and `npm run build` with Node 24 (or 22.18+ on the 22.x line).
 2. Open `release/ZecGuard.html` directly in a current browser, without a server. In **Try an example**, select **Matching invoice** for an expected match, then choose **Extra recipient** for an expected mismatch with the same total. Follow section 6 below to upload the original test QR and independently supply the invoice, rather than just selecting examples.
 3. The CLI commands in section 5 give the same result: **0 / match** and **1 / mismatch**. A match is agreement with the reference, not evidence of ownership or settlement. Use only the bundled test data.
-4. Run `npm run verify:judge` for the four-case CLI check. With a local browser installed, run `npm run test:offline` after building to check the stand-alone HTML without a server. Those are separate checks.
+4. Run `npm run verify:judge` for the four-case CLI check. With a local browser installed, run `npm run test:offline` after building to check the stand-alone HTML without a server. The [build identity, outcomes and browser setup](docs/QA-EVIDENCE.md) keep these checks separate.
 
 ## 1. Team
 
@@ -95,7 +95,7 @@ The CLI prints one JSON object for an inspection. A nonzero status lets an ordin
 
 **Only the stand-alone browser.** After building, run `npm run test:offline` to test the local HTML with Playwright offline mode, without Vite or a server. You need an installed Chrome or Playwright Chromium. For a manual check, open the generated HTML after switching offline. Use the two QR files and the separate invoice as above, export JSON on the mismatch, then reload and check that the prior result is not restored. A manual check is not the same as a Playwright network/storage audit.
 
-**Evidence by build.** See [what was actually verified, on which HTML digest, and what to re-run](docs/QA-EVIDENCE.md). The previous Windows browser proof belongs to the original QA V2 build, not to this changed candidate.
+**Evidence by build.** See [exact HTML hashes, source commits, browser runner options and verified outcomes](docs/QA-EVIDENCE.md). The two-case Windows evidence for original QA V2 is distinct from current-hash verification.
 
 **Automated checks.** Run `npm test` for the application core, all 51 [pinned external vectors](THIRD_PARTY_ZIP321.md), real QR images and CLI tests. The named-pipe regression runs only on POSIX systems.
 

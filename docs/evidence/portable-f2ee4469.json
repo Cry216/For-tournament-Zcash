@@ -1,0 +1,91 @@
+{
+  "schema": "zecguard-qa-evidence/v1",
+  "testedCommit": "703d822521f49530f27d3b261e96b7e900f512f6",
+  "htmlSha256": "f2ee4469c787182683220b417b331059f57415f1983f6f0f21765263f133405a",
+  "recordedStartUtc": "2026-12-17T18:37:17Z",
+  "portablePlaywrightStartUtc": "2026-12-17T18:37:31.054Z",
+  "toolchain": {
+    "os": "Debian GNU/Linux 13 (x86_64)",
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "playwright": "1.66.0",
+    "browser": "Google Chrome Headless Shell 160.0.8195.19"
+  },
+  "checks": {
+    "cleanCheckout": true,
+    "install": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "htmlUnchanged": true,
+    "nodeSuites": {
+      "passed": 54,
+      "vendorCases": 51,
+      "corpusControl": 1,
+      "browserConfigCases": 2
+    },
+    "cli": [
+      {
+        "id": "match_with_independent_invoice",
+        "exit": 0,
+        "result": "pass"
+      },
+      {
+        "id": "same_total_different_outputs",
+        "exit": 1,
+        "result": "pass"
+      },
+      {
+        "id": "wrong_network",
+        "exit": 2,
+        "result": "pass"
+      },
+      {
+        "id": "no_invoice_is_not_a_match",
+        "exit": 3,
+        "result": "pass"
+      }
+    ],
+    "browser": {
+      "entryPoint": "file:// release/ZecGuard.html",
+      "offlineBeforeNavigation": true,
+      "withoutViteServer": true,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 4250,
+      "scenarios": [
+        {
+          "id": "offline_examples_and_upload",
+          "result": "pass"
+        },
+        {
+          "id": "redaction_and_no_observed_storage",
+          "result": "pass"
+        },
+        {
+          "id": "mobile_error_recovery_and_focus",
+          "result": "pass"
+        }
+      ]
+    },
+    "privacyObservations": {
+      "externalPageRequestsObserved": 0,
+      "initialStorageEntries": {
+        "local": 0,
+        "session": 0,
+        "databases": 0,
+        "caches": 0
+      },
+      "observedCountsUnchangedAfterComparisonAndReload": true,
+      "cookiesInitiallyAndAfterComparison": 0,
+      "redactedDownloadMatchedExpectedParsedObject": true
+    }
+  },
+  "notEstablished": [
+    "other browsers or environments",
+    "device-wide privacy or extension behavior",
+    "production checkout, wallet ownership, or settlement"
+  ]
+}

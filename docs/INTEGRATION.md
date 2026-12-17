@@ -35,6 +35,8 @@ The included split image returns exit 1. Its complete report, formatted for read
 
 The numbers in `actual` and `expected` are ZIP-321 **indexes**. Index 0 denotes a field without a suffix. Index 1 corresponds to `address.1` and `amount.1`. Missing and extra lines have an index on just one side. An invalid request returns a controlled error code and, when known, the input side. The CLI omits user-provided paths and parser messages from its own reports.
 
+The [internal order-pairing rehearsal](evidence/checkout-qa.md) records two decode controls, two matches, and one mispaired test order. Both input families come from the same demo; this is not evidence of an external integration.
+
 Avoid storing unredacted production QR images as build artifacts. Even the reduced report includes the network, counts and indexes. Keep runtime warnings and application-level policy separate. A merchant that requires shielded destinations can add its own assertion about `TRANSPARENT` or `TRANSPARENT_FALLBACK` in addition to checking for a match.
 
 ## How the comparison works
