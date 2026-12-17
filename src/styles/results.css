@@ -92,6 +92,13 @@
   color: var(--soft);
   margin-top: 4px;
 }
+.verdict-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.verdict .invoice-source-reminder {
+  margin-top: 8px;
+}
 .status-icon {
   display: grid;
   place-items: center;

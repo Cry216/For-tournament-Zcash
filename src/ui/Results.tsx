@@ -296,11 +296,24 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
           <span className="status-icon">
             <Icon />
           </span>
-          <div>
-            <h2 ref={heading} tabIndex={-1}>
+          <div className="verdict-copy">
+            <h2
+              ref={heading}
+              tabIndex={-1}
+              aria-describedby={
+                showInvoice
+                  ? 'report-verdict-description report-invoice-source'
+                  : 'report-verdict-description'
+              }
+            >
               {t(title)}
             </h2>
-            <p>{t(desc)}</p>
+            <p id="report-verdict-description">{t(desc)}</p>
+            {showInvoice && (
+              <p id="report-invoice-source" className="invoice-source-reminder">
+                {t('guideTwo')}
+              </p>
+            )}
           </div>
           {!showInvoice && (
             <button type="button" className="extra-action" onClick={() => edit(true)}>

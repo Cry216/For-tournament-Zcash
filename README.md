@@ -95,6 +95,8 @@ The CLI prints one JSON object for an inspection. A nonzero status lets an ordin
 
 **Only the stand-alone browser.** After building, run `npm run test:offline` to test the local HTML with Playwright offline mode, without Vite or a server. You need an installed Chrome or Playwright Chromium. For a manual check, open the generated HTML after switching offline. Use the two QR files and the separate invoice as above, export JSON on the mismatch, then reload and check that the prior result is not restored. A manual check is not the same as a Playwright network/storage audit.
 
+**Evidence by build.** See [what was actually verified, on which HTML digest, and what to re-run](docs/QA-EVIDENCE.md). The previous Windows browser proof belongs to the original QA V2 build, not to this changed candidate.
+
 **Automated checks.** Run `npm test` for the application core, all 51 [pinned external vectors](THIRD_PARTY_ZIP321.md), real QR images and CLI tests. The named-pipe regression runs only on POSIX systems.
 
 For full verification use a locally installed Chrome or download the pinned Playwright Chromium once.

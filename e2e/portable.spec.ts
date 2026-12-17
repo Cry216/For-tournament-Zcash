@@ -176,3 +176,59 @@ test('portable invoice comparison and exported report leave no observable stored
   expect(requests).toEqual([url, url]);
   expect(errors).toEqual([]);
 });
+
+test('narrow portable verdict names the independent invoice and recovers after ordinary input errors', async ({
+  page,
+  context,
+}) => {
+  await context.setOffline(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('../release/ZecGuard.html', import.meta.url).href);
+  const request = page.getByLabel('Paste a ZIP-321 payment link');
+  const inspect = page.getByRole('button', { name: 'Inspect payment' });
+  const matching = page.getByRole('heading', { name: 'Invoice matches' });
+  const note = page.locator('#report-invoice-source');
+  await page.getByLabel('Expected network').selectOption('test');
+  await request.fill(examples.match.request);
+  await page.getByRole('button', { name: 'Invoice link' }).click();
+  await page
+    .getByLabel('Invoice link')
+    .fill(await readFile(new URL('../public/examples/invoice.txt', import.meta.url), 'utf8'));
+  await inspect.click();
+
+  await expect(matching).toBeFocused();
+  await expect(matching).toHaveAttribute('aria-describedby', /\breport-invoice-source\b/);
+  await expect(page.locator('.verdict').getByText(/Use an independent invoice/)).toBeVisible();
+  await expect(note).toBeVisible();
+  expect(
+    await note.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+    }),
+  ).toBe(true);
+
+  await page.getByRole('button', { name: 'Edit inputs' }).click();
+  await request.fill('');
+  await inspect.click();
+  await expect(page.getByRole('alert')).toContainText('Paste a Zcash link');
+  await expect(matching).toHaveCount(0);
+  await expect(note).toHaveCount(0);
+  await request.fill('not a payment link');
+  await inspect.click();
+  await expect(page.getByRole('alert')).toContainText('Check the payment request');
+  await expect(matching).toHaveCount(0);
+  await request.fill(examples.match.request);
+  await inspect.click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(matching).toBeFocused();
+  await expect(note).toBeVisible();
+
+  await page.locator('[data-example="split"]').click();
+  await expect(page.getByRole('heading', { name: 'Invoice mismatch' })).toBeVisible();
+  await expect(note).toBeVisible();
+  await page.getByRole('button', { name: 'New inspection' }).click();
+  await request.fill(examples.match.request);
+  await inspect.click();
+  await expect(page.getByRole('heading', { name: 'Request decoded' })).toBeVisible();
+  await expect(note).toHaveCount(0);
+});
