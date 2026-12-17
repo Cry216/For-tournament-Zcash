@@ -32,3 +32,10 @@ Both ordinary PNGs independently decoded to valid requests in the [cross-tool ev
 Run the tested local gate exercise from ZecGuard:
 
     node --test tests/consumer-gate.test.ts
+
+The gate uses Node's temporary directory to create the private reference file. If the system temporary disk is full or not writable, the gate blocks instead of skipping the comparison. On Linux or macOS choose a writable folder on a disk with space; no cache or user data needs to be deleted:
+
+    mkdir -p /path/on/a/free/disk/zecguard-tmp
+    TMPDIR=/path/on/a/free/disk/zecguard-tmp node --test tests/consumer-gate.test.ts
+
+This recovery was checked using the same ordinary test order: the gate blocked with an unusable temporary path, then matched with a writable TMPDIR. Use the same writable TMPDIR for the actual gate command in CI. On Windows set TEMP and TMP in the process environment beforehand.

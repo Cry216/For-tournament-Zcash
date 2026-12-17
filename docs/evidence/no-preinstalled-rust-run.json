@@ -1,0 +1,38 @@
+{
+  "schema": "zecguard/local-bootstrap-replay/v1",
+  "scope": "Actual staged ZIP-321 verification, no wallet or external checkout",
+  "runtimeCommit": "1b181d9eb6b56b740064f3258237d1ad794491a8",
+  "portableHtmlSha256": "1a08f26fd40a6c4507768407f2f7f9c4c213902c53338c2522f3bc028ae17859",
+  "helperSha256": "268c29e3640984670f2d2758c9889ea6d1a68183fce01337af4ce3fed44aab81",
+  "platform": "Linux x86_64",
+  "initialPath": { "cargo": false, "rustc": false },
+  "prepare": {
+    "result": "PASS",
+    "freshWorkDirectory": true,
+    "networkUsedForOfficialDownloads": true,
+    "rustRelease": "1.91.1",
+    "segnoWheel": "1.6.6",
+    "lockedCrateArchivesVerified": 42,
+    "testsRun": 0
+  },
+  "verify": {
+    "result": "PASS",
+    "noDownloadStep": true,
+    "cargoOffline": true,
+    "cargoLocked": true,
+    "freshVerifiedToolchain": true,
+    "exactTests": [
+      { "name": "valid_corpus_preserves_payment_fields", "running": 1, "passed": 1, "failed": 0 },
+      { "name": "real_demo_has_equal_totals_and_distinct_recipients", "running": 1, "passed": 1, "failed": 0 }
+    ],
+    "uriPngPairsRegenerated": 2,
+    "byteIdenticalToTrackedFixtures": true,
+    "manifestEntriesVerified": 9
+  },
+  "ordinaryPreflightControls": {
+    "sourceTreeAsWorkDirectory": "NOT RUN, no directory created",
+    "lowSpaceVolume": "NOT RUN before downloads",
+    "stagedGateWithUnusableTMPDIR": "blocked, exit 2",
+    "sameStagedGateWithWritableTMPDIR": "match, exit 0"
+  }
+}

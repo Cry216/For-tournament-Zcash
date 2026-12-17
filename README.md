@@ -8,7 +8,7 @@ An offline checkout QA tool. A Zcash QR can show the correct total but request m
 
 1. On GitHub, open [release/ZecGuard.html](release/ZecGuard.html) in the revision you are reviewing. Click **Download raw file** (the download arrow) and save it as **ZecGuard.html**.
 2. Open the downloaded file in Chrome. No Node, npm, server, wallet, account, or internet connection is needed after download.
-3. Click **Try testnet examples**, or scroll down to **Try an example**. Click **Extra recipient**: both totals are **0.05 ZEC**, but the result is **Invoice mismatch**. Click **Matching invoice** for the positive control.
+3. At the top, click **Extra recipient**: both totals are **0.05 ZEC**, but the result is **Invoice mismatch**. Click **Matching invoice** for the positive control. **Back to my inputs** restores your form without replacing it with the example.
 
 ![Actual offline testnet result: both totals are 0.05 ZEC; ZecGuard flags a changed amount and an extra recipient.](docs/evidence/media/testnet-invoice-mismatch.png)
 
@@ -63,7 +63,7 @@ For the bundled test data, request **match.png** matches **invoice.txt**. **spli
     npm run verify:judge
     npm run test:offline
 
-The first command checks all four CLI outcomes and exact redacted JSON. The second opens the built portable file offline in a locally installed supported Chrome/Chromium. See the [current evidence and commands](docs/evidence/README.md), [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks) and the [staged checkout check](examples/cross-tool/consumer/README.md).
+The first command checks all four CLI outcomes and exact redacted JSON. The second opens the built portable file offline in a locally installed supported Chrome/Chromium. See the [current evidence](docs/evidence/README.md), [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks), the [Rust/Segno replay without preinstalled Rust](docs/evidence/cross-tool-proof.md#replay-without-preinstalled-rust), and the [staged checkout check](examples/cross-tool/consumer/README.md).
 
 ## 7. Project Limitations
 
@@ -75,5 +75,5 @@ The first command checks all four CLI outcomes and exact redacted JSON. The seco
 ## 8. Demo
 
 - **Application:** [Download the ready-to-open HTML](release/ZecGuard.html) using the GitHub file view as described above. No hosted version is required.
-- **Telegram demo video:** Pending the participant's recording, posting and confirmed URL. Nothing has been submitted.
+- **Telegram demo video:** Pending the participant's posting and confirmed URL. Nothing has been submitted.
 - [Recording and submission checklist](docs/SUBMISSION-HANDOFF.md).

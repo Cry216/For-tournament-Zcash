@@ -116,6 +116,12 @@ test('manual and URI modes retain separate inputs; memo status does not reveal c
   await page.getByLabel('Recipient address').fill(recipient);
   await page.getByLabel('Amount').fill('0.05');
   await page.getByLabel('Memo', { exact: true }).fill(knownMemo);
+  await page.getByRole('button', { name: /^Matching invoice/ }).click();
+  await page.getByRole('button', { name: 'Back to my inputs' }).click();
+  await expect(manual).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('Recipient address')).toHaveValue(recipient);
+  await expect(page.getByLabel('Amount')).toHaveValue('0.05');
+  await expect(page.getByLabel('Memo', { exact: true })).toHaveValue(knownMemo);
   await link.click();
   await expect(invoice).toHaveValue(uri);
   await manual.click();
