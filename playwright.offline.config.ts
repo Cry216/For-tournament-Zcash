@@ -24,6 +24,7 @@ export default defineConfig({
     'zip321-interop.spec.ts',
     'checkout-rehearsal.spec.ts',
     'first-run.spec.ts',
+    'cross-tool-qr.spec.ts',
   ],
   workers: 1,
   forbidOnly: true,

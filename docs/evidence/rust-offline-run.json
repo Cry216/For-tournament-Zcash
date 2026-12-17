@@ -1,0 +1,53 @@
+{
+  "schema": "zecguard/interop-receipt/v1",
+  "scope": "Local run, synthetic testnet-only requests; not a wallet or merchant deployment",
+  "runtimeCommit": "0ef5348d9f661b0a99d2d145290b6d1b5ae55c68",
+  "portableHtmlSha256": "16cdb8f48aa1de461b0cc290d7da90b1ccc747dc0e10197a37d131b015f3ab67",
+  "toolchain": {
+    "platform": "x86_64-unknown-linux-gnu",
+    "rustc": "1.91.1 (ed61e7d7e 2025-11-07)",
+    "cargo": "1.91.1 (ea2d97820 2025-10-10)",
+    "officialManifestSha256": "483bb8b271168ee654e3be4f111beefa23b9d0c8b7f4a563a8278978dbe982e5",
+    "zip321": "0.11.0",
+    "zip321CrateSha256": "e59a6c6294138d4730a3e8ac5b1fc37260f38b2e3925a54690fa02a4aafbf5a4",
+    "verifiedProducerRegistryArchives": 42,
+    "cachePreparedBeforeRun": true,
+    "cargoOffline": true,
+    "cargoLocked": true
+  },
+  "parserRuns": [
+    {
+      "filter": "valid_corpus_preserves_payment_fields",
+      "selectedTests": 1,
+      "passed": 1,
+      "failed": 0,
+      "exitCode": 0,
+      "fixtureCases": 22
+    },
+    {
+      "filter": "real_demo_has_equal_totals_and_distinct_recipients",
+      "selectedTests": 1,
+      "passed": 1,
+      "failed": 0,
+      "exitCode": 0,
+      "fixtureCases": 4
+    }
+  ],
+  "independentInputs": {
+    "producerCommit": "933145d85a1c4ed09df010c83182a33018e924fc",
+    "authorityCommit": "659d66b58e5b72e693deb86c46286d2ff6426440"
+  },
+  "encoder": {
+    "segno": "1.6.6",
+    "wheelSha256": "28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7",
+    "python": "3.12.16",
+    "runs": 2,
+    "byteIdentical": true
+  },
+  "application": {
+    "cases": ["QA-204", "QA-205"],
+    "browserOffline": true,
+    "observedHttpRequests": 0,
+    "cliExitCodes": [3, 3]
+  }
+}
