@@ -25,7 +25,7 @@ The browser tests use the tracked portable HTML, so a new build is not required 
 
 ## Regenerate and verify the bytes
 
-Install official Rust and Cargo 1.91.1 and prepare the cache once for each manifest using cargo fetch --locked. Use Python 3.10 or newer and the pinned wheels file from Segno's official release; the renderer verifies its SHA-256 before import. The tested host used Python 3.12.16. Do not download during the actual Rust or PNG step.
+Install official Rust and Cargo 1.91.1 and prepare the cache once for each manifest using cargo fetch --locked. Use Python 3.10 or newer and the pinned wheel from Segno's official release; the renderer verifies its SHA-256 before import. The tested host used Python 3.12.16. Do not download during the actual Rust or PNG step.
 
     export CARGO_NET_OFFLINE=true
     REPLAY="$(mktemp -d)"
