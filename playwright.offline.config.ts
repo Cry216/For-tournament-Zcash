@@ -18,7 +18,12 @@ function browserExecutable(candidate: string): string {
 
 export default defineConfig({
   testDir: 'e2e',
-  testMatch: ['portable.spec.ts', 'reliability.spec.ts', 'zip321-interop.spec.ts'],
+  testMatch: [
+    'portable.spec.ts',
+    'reliability.spec.ts',
+    'zip321-interop.spec.ts',
+    'checkout-rehearsal.spec.ts',
+  ],
   workers: 1,
   forbidOnly: true,
   reporter: 'list',
