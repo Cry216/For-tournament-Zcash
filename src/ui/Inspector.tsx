@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { type ClipboardEvent, type DragEvent, useEffect, useRef, useState } from 'react';
 import { type Inspection, inspect, type Network } from '../core/inspect.ts';
+import { unwrapTextLink } from '../core/text-input.ts';
 import { type Example, examples } from '../examples.ts';
 import { useCopy } from '../i18n.ts';
 import { decodeImage } from '../qr/browser.ts';
@@ -50,8 +51,18 @@ function optionsFor(draft: Draft) {
     address || amount || memo ? { address, amount, memo: memo || undefined } : undefined;
   return {
     network: network || undefined,
-    invoice: reference === 'link' ? invoice || undefined : details,
+    // Only a truly empty field means no reference was supplied. A pasted
+    // terminator without a URI remains an invalid invoice, not a decode-only run.
+    invoice:
+      reference === 'link' ? (invoice === '' ? undefined : unwrapTextLink(invoice)) : details,
   };
+}
+
+// Keep a terminator-only or actually multiline transfer intact so a second
+// pass at submission cannot turn it into an absent or valid reference.
+function uriDraft(text: string): string {
+  const unwrapped = unwrapTextLink(text);
+  return unwrapped && !/[\r\n]/.test(unwrapped) ? unwrapped : text;
 }
 
 type Alert =
@@ -164,6 +175,28 @@ export function Inspector({ active }: { active: boolean }) {
     setDraft((current) => ({ ...current, ...patch }));
   }
 
+  function transferLink(
+    field: 'link' | 'invoice',
+    event: ClipboardEvent<HTMLTextAreaElement> | DragEvent<HTMLTextAreaElement>,
+  ) {
+    const transfer = 'clipboardData' in event ? event.clipboardData : event.dataTransfer;
+    const text = transfer.getData('text/plain');
+    if (!/[\r\n]/.test(text) || transfer.files.length) return;
+
+    // A normal one-line transfer is native. For line endings, insert the
+    // candidate ourselves instead of letting the textarea rewrite the clipboard.
+    event.preventDefault();
+    const element = event.currentTarget;
+    const { selectionStart: start, selectionEnd: end, value } = element;
+    const next = uriDraft(value.slice(0, start) + text + value.slice(end));
+    change({ [field]: next });
+    requestAnimationFrame(() => {
+      if (!element.isConnected) return;
+      const caret = Math.max(0, element.value.length - (value.length - end));
+      element.setSelectionRange(caret, caret);
+    });
+  }
+
   function singleLine(field: SingleLine, event: ClipboardEvent | DragEvent) {
     // Text inputs silently strip pasted line breaks, turning e.g. '1\n2' into '12'.
     const transfer = 'clipboardData' in event ? event.clipboardData : event.dataTransfer;
@@ -200,7 +233,8 @@ export function Inspector({ active }: { active: boolean }) {
       focusInput.current?.focus();
       return;
     }
-    const result = inspect(current.link, optionsFor(current));
+    const link = current.source === 'link' ? unwrapTextLink(current.link) : current.link;
+    const result = inspect(link, optionsFor(current));
     if (result.status === 'invalid') {
       setAlert({ invalid: result });
       return;
@@ -259,7 +293,7 @@ export function Inspector({ active }: { active: boolean }) {
     try {
       const link = await navigator.clipboard.readText();
       if (id === version.current) {
-        if (link) change({ link });
+        if (link) change({ link: uriDraft(link) });
         else setAlert({ message: 'pasteError' });
       }
     } catch {
@@ -350,8 +384,9 @@ export function Inspector({ active }: { active: boolean }) {
                     if (e.clipboardData.files.length) {
                       e.preventDefault();
                       void loadQR(e.clipboardData.files);
-                    }
+                    } else transferLink('link', e);
                   }}
+                  onDrop={(e) => transferLink('link', e)}
                   aria-label={t('pasteHint')}
                   placeholder="zcash:…?amount=0.05"
                   spellCheck={false}
@@ -407,7 +442,7 @@ export function Inspector({ active }: { active: boolean }) {
                   ref={fileInput}
                   type="file"
                   aria-label={t('uploadQR')}
-                  accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                  accept=".png,image/png"
                   onChange={(e) => {
                     void loadQR(e.currentTarget.files);
                     e.currentTarget.value = '';
@@ -493,6 +528,8 @@ export function Inspector({ active }: { active: boolean }) {
                 aria-label={t('invoiceLink')}
                 value={draft.invoice}
                 onChange={(e) => change({ invoice: e.currentTarget.value })}
+                onPaste={(e) => transferLink('invoice', e)}
+                onDrop={(e) => transferLink('invoice', e)}
                 placeholder="zcash:…?amount=0.05"
                 spellCheck={false}
                 autoCapitalize="none"

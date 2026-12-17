@@ -1,7 +1,8 @@
 import { closeSync, constants, fstatSync, openSync, readSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { inspect, type Network, redact } from './core/inspect.ts';
-import { isImage, MAX_BYTES, QrError } from './qr/limits.ts';
+import { unwrapTextLink } from './core/text-input.ts';
+import { checkHeader, isImage, MAX_BYTES, QrError } from './qr/limits.ts';
 
 class FileError extends Error {}
 
@@ -28,13 +29,12 @@ function readBounded(path: string) {
 async function readInput(path: string, allowImage: boolean) {
   const data = readBounded(path);
   if (allowImage && isImage(data)) {
+    checkHeader(data);
     const { decodeImageBytes } = await import('./qr/node.ts');
     return decodeImageBytes(data);
   }
   // Only text files permit a final line terminator. Do not trim QR input.
-  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
-    .decode(data)
-    .replace(/\r?\n$/, '');
+  return unwrapTextLink(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(data));
 }
 
 function argumentsFor(args: string[]) {
@@ -87,7 +87,8 @@ if (args.length === 1 && args[0] === '--help') {
   process.stdout.write(
     [
       'Usage: node src/cli.ts --request path [--invoice path] [--network main|test|regtest]',
-      'Request: a PNG, JPEG or UTF-8 text file. Invoice: independent ZIP-321 text file.',
+      'Request: an opaque PNG or a UTF-8 text file. Invoice: independent ZIP-321 text file.',
+      'If your QR image is JPEG, export it as PNG before checking.',
       'Exit 0 match, 1 mismatch, 2 invalid input, 3 inspection without invoice.',
       '',
     ].join('\n'),

@@ -7,7 +7,8 @@ import { validatePng } from './png.ts';
 const localOnly = () => 'data:application/wasm;base64,';
 
 export async function decode(bytes: Uint8Array, wasmBinary: ArrayBuffer): Promise<string> {
-  if (checkHeader(bytes) === 'png') await validatePng(bytes);
+  checkHeader(bytes);
+  await validatePng(bytes);
   try {
     // Supply bytes, not just a path. The reader's default URL points to a public CDN.
     await prepareZXingModule({

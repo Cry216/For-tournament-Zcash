@@ -44,7 +44,10 @@ export function inspect(uri: string, options: Options = {}): Inspection {
     return { status: 'invalid', issue: issueOf(error, 'invoice') };
   }
   if (invoice.total === undefined) {
-    return { status: 'invalid', issue: { source: 'invoice', code: 'INVOICE_AMOUNT_REQUIRED' } };
+    return {
+      status: 'invalid',
+      issue: { source: 'invoice', code: 'INVOICE_AMOUNT_REQUIRED', field: 'amount' },
+    };
   }
   const diffs = compare(request, invoice);
   if (options.invoice === uri) warnings.push('IDENTICAL_INPUTS');

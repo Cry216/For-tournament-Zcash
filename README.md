@@ -68,7 +68,7 @@ node src/cli.ts --request public/examples/match.png --invoice public/examples/in
 node src/cli.ts --request public/examples/split.png --invoice public/examples/invoice.txt --network test
 ```
 
-Use files for the inputs so the shell command contains no payment URI. The request can be a PNG, JPEG or text file. The invoice must be a text file. Text files contain one UTF-8 ZIP-321 URI without a BOM, with an optional single final LF or CRLF. Use `--network main`, `test` or `regtest`. Omitting the flag asks the parser to determine compatible networks.
+Use files for the inputs so the shell command contains no payment URI. The request can be an opaque PNG or text file. The invoice must be a text file. Both text files contain one UTF-8 ZIP-321 URI without a BOM. The CLI and browser URI fields accept a single final LF or CRLF; other whitespace is not removed. The manual invoice fields and decoded QR text are not normalized. Use `--network main`, `test` or `regtest`. Omitting the flag asks the parser to determine compatible networks.
 
 | Exit | JSON status | Interpretation |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ The CLI prints one JSON object for an inspection. A nonzero status lets an ordin
 
 **Browser-free reviewer check.** Run `npm run verify:judge` after installation. It checks all four CLI exit paths and requires the exact redacted JSON for the bundled public inputs. See [the copyable checkout CI step](docs/CI-CHECK.md). It is not a browser test.
 
-**Only the stand-alone browser.** After building, run `npm run test:offline` to test the local HTML with Playwright offline mode, without Vite or a server. You need an installed Chrome or Playwright Chromium. For a manual check, open the generated HTML after switching offline. Use the two QR files and the separate invoice as above, export JSON on the mismatch, then reload and check that the prior result is not restored. A manual check is not the same as a Playwright network/storage audit.
+**Only the stand-alone browser.** After building, run `npm run test:offline` to test the local HTML with Playwright offline mode, without Vite or a server. You need an installed Chrome or Playwright Chromium. The portable checks include pasted and dropped URI text, PNG support and a JPEG refusal. The clipboard test uses an isolated browser context. For a manual check, open the generated HTML after switching offline. Use the two QR files and the separate invoice as above, export JSON on the mismatch, then reload and check that the prior result is not restored. A manual check is not the same as a Playwright network/storage audit.
 
 **Evidence by build.** See [exact HTML hashes, source commits, browser runner options and verified outcomes](docs/QA-EVIDENCE.md). The two-case Windows evidence for original QA V2 is distinct from current-hash verification.
 
@@ -121,7 +121,7 @@ This checks the four URI fixtures, all 51 external cases and a parser disagreeme
 - The result describes the inputs. It cannot establish ownership, sender identity, payment settlement, available funds, fees or what a particular wallet will sign. There is no transaction creation or signing. No live wallet test is claimed.
 - ZEC only. Unsupported required features, unknown Unified Address receivers and Sprout fail the check. Transparent development addresses may be valid on both testnet and regtest. Network selection is a constraint, never proof that a chain was used.
 - Maximum 16,384 printable ASCII characters per URI, 2,048 per address, 128 payments and 512 decoded bytes per memo. Use lowercase standard keys and a lowercase scheme. Rejecting ambiguous syntax can exclude links accepted by a more permissive parser.
-- One clear QR per image. The limit is 5 MiB, 12 megapixels and 6,000 pixels per side. Use an opaque, non-interlaced PNG up to 8 bits per channel or a single JPEG. Detected competing codes and structured-append fragments are rejected. A scanner can miss obscured symbols. The image checks do not authenticate the artwork.
+- One clear QR per image. The limit is 5 MiB, 12 megapixels and 6,000 pixels per side. Use an opaque, static, non-interlaced PNG with up to 8 bits per channel. For JPEG or another format, export a new PNG first; changing the file extension does not convert it. A JPEG within the file-size limit produces the CLI error code `IMAGE_PNG_ONLY` (exit 2). Detected competing codes and structured-append fragments are rejected. A scanner can miss obscured symbols. The image checks do not authenticate the artwork.
 - The manual reference represents one recipient. For multiple recipients, binary or empty memos, labels or extension fields, use the original invoice URI. Pairing unmatched duplicate lines is diagnostic and can have more than one valid explanation.
 - Never enter wallet secrets. Use public test data for demonstrations. Never fund the example addresses.
 

@@ -130,7 +130,7 @@ test('identical input strings remind the user to check the independent source', 
   await expect(page.locator('.review-notes')).toContainText('identical');
 });
 
-test('the offline production app reads real PNG and JPEG without network or persistent storage', async ({
+test('the offline production app reads real PNG without network or persistent storage', async ({
   page,
   context,
 }) => {
@@ -140,19 +140,6 @@ test('the offline production app reads real PNG and JPEG without network or pers
     if (message.type() === 'error') errors.push(message.text().slice(0, 128));
   });
   await page.reload({ waitUntil: 'networkidle' });
-  const jpeg = await page.evaluate(
-    async (data) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${data}`;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      canvas.getContext('2d')?.drawImage(image, 0, 0);
-      return canvas.toDataURL('image/jpeg', 0.9).slice('data:image/jpeg;base64,'.length);
-    },
-    (await readFile(file('match.png'))).toString('base64'),
-  );
   const requests: string[] = [];
   page.on('request', (req) => {
     if (/^https?:/.test(req.url())) requests.push(req.url());
@@ -167,21 +154,7 @@ test('the offline production app reads real PNG and JPEG without network or pers
   await expect(page.getByRole('heading', { name: 'Invoice mismatch' })).toBeVisible();
   await button(page, 'Edit inputs').click();
   await button(page, 'Remove image').click();
-  const bytes = Buffer.from(jpeg, 'base64');
-  for (const buffer of [Buffer.concat([bytes, bytes]), bytes.subarray(0, -2)]) {
-    await page.locator('input[type="file"]').setInputFiles({
-      name: 'ambiguous.jpg',
-      mimeType: 'image/jpeg',
-      buffer,
-    });
-    await expect(page.getByRole('alert')).toContainText('static PNG or JPEG');
-    await expect(page.getByLabel('QR decoded')).toHaveCount(0);
-  }
-  await page.locator('input[type="file"]').setInputFiles({
-    name: 'order.jpg',
-    mimeType: 'image/jpeg',
-    buffer: bytes,
-  });
+  await page.locator('input[type="file"]').setInputFiles(file('match.png'));
   await expect(page.getByLabel('QR decoded')).toHaveValue(examples.match.request);
   await submit(page);
   await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
@@ -207,7 +180,7 @@ test('failed upload recovers. Switching input during an image read discards the 
     mimeType: 'image/png',
     buffer: Buffer.from('<svg onload="alert(1)"/>'),
   });
-  await expect(page.getByRole('alert')).toContainText('static PNG or JPEG');
+  await expect(page.getByRole('alert')).toContainText('non-interlaced PNG');
   await input.evaluate(
     (element, data) => {
       const list = new DataTransfer();
