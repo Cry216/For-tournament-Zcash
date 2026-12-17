@@ -1,4 +1,5 @@
 import {
+  ArrowDown,
   ArrowRight,
   ChevronDown,
   CircleAlert,
@@ -329,6 +330,10 @@ export function Inspector({ active }: { active: boolean }) {
         <div>
           <h1>{t('mainTitle')}</h1>
           <p>{t('tagline')}</p>
+          <a className="examples-jump" href="#examples-title">
+            <ArrowDown aria-hidden="true" />
+            {t('examplesJump')}
+          </a>
         </div>
         <img className="hero-art" alt="" src="./scanner.svg" width="335" height="155" />
       </div>
@@ -479,6 +484,7 @@ export function Inspector({ active }: { active: boolean }) {
                 </button>
               ))}
             </div>
+            <p className="hint invoice-mode-hint">{t('chooseInvoice')}</p>
             {draft.reference === 'manual' ? (
               <div className="manual">
                 <label className="field">

@@ -77,6 +77,12 @@ const copy = {
   ],
   submit: ['Inspect payment', 'Проверить платёж', 'Төлемді тексеру'],
   clear: ['Clear', 'Очистить', 'Тазарту'],
+  examplesJump: ['Try testnet examples', 'К тестовым примерам', 'Сынақ мысалдарына өту'],
+  chooseInvoice: [
+    'Use Invoice link for a trusted ZIP-321 link. With no invoice, this only decodes the request.',
+    'Для исходной ссылки ZIP-321 выбери «Ссылка счёта». Без счёта запрос только расшифровывается.',
+    'Сенімді ZIP-321 сілтемесі болса, «Шот сілтемесін» таңда. Шот болмаса, сұрау тек оқылады.',
+  ],
   examples: ['Try an example', 'Попробуй пример', 'Мысалды тексер'],
   testData: ['Testnet data', 'Тестовая сеть', 'Сынақ желісі'],
   match: ['Matching invoice', 'Счёт совпадает', 'Шот сәйкес'],

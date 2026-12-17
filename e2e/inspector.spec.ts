@@ -127,7 +127,7 @@ test('identical input strings remind the user to check the independent source', 
   await page.getByLabel('Invoice link').fill(examples.match.invoice);
   await submit(page);
   await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
-  await expect(page.locator('.review-notes')).toContainText('identical');
+  await expect(page.locator('.verdict')).toContainText('identical');
 });
 
 test('the offline production app reads real PNG without network or persistent storage', async ({

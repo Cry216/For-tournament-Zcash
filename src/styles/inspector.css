@@ -296,6 +296,9 @@ input:focus,
   line-height: 1.5;
   margin-top: 13px;
 }
+.invoice-mode-hint {
+  margin: 0 0 12px;
+}
 .form-bottom {
   border-top: 1px solid var(--line);
   display: flex;
@@ -366,6 +369,7 @@ input:focus,
   align-items: center;
 }
 .examples-heading h2 {
+  scroll-margin-block-start: 24px;
   font-size: 16px;
   font-weight: 640;
   letter-spacing: -0.023em;

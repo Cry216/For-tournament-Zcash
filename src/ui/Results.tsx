@@ -269,6 +269,14 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
     if (r) heading.current?.focus({ preventScroll: true });
   }, [r]);
   const showInvoice = r.status !== 'inspected';
+  const sourceCaution = r.warnings.includes('IDENTICAL_INPUTS');
+  const StatusIcon = sourceCaution ? AlertTriangle : Icon;
+  const otherWarnings = r.warnings.filter((code) => code !== 'IDENTICAL_INPUTS');
+  const description = [
+    'report-verdict-description',
+    ...(showInvoice ? ['report-invoice-source'] : []),
+    ...(sourceCaution ? ['report-identical-inputs'] : []),
+  ].join(' ');
   return (
     <div className="results">
       <div className="result-navigation">
@@ -291,27 +299,28 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
         <h1>{t('report')}</h1>
         <small>{t('redacted')}</small>
       </div>
-      <section className={`panel summary ${r.status}`}>
+      <section
+        className={['panel summary', r.status, ...(sourceCaution ? ['source-caution'] : [])].join(
+          ' ',
+        )}
+      >
         <div className="verdict">
           <span className="status-icon">
-            <Icon />
+            <StatusIcon />
           </span>
           <div className="verdict-copy">
-            <h2
-              ref={heading}
-              tabIndex={-1}
-              aria-describedby={
-                showInvoice
-                  ? 'report-verdict-description report-invoice-source'
-                  : 'report-verdict-description'
-              }
-            >
+            <h2 ref={heading} tabIndex={-1} aria-describedby={description}>
               {t(title)}
             </h2>
             <p id="report-verdict-description">{t(desc)}</p>
             {showInvoice && (
               <p id="report-invoice-source" className="invoice-source-reminder">
                 {t('guideTwo')}
+              </p>
+            )}
+            {sourceCaution && (
+              <p id="report-identical-inputs" className="source-caution-note">
+                {note('IDENTICAL_INPUTS')}
               </p>
             )}
           </div>
@@ -356,10 +365,10 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
         </section>
         <aside className="panel review-notes">
           <h2>
-            {r.warnings.length ? <AlertTriangle /> : <Info />}
+            {otherWarnings.length ? <AlertTriangle /> : <Info />}
             {t('warnings')}
           </h2>
-          {r.warnings.map((code) => (
+          {otherWarnings.map((code) => (
             <p key={code} className="warning">
               {note(code)}
             </p>

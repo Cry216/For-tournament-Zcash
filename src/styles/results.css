@@ -70,6 +70,10 @@
   --status: var(--bad);
   --pale: var(--bad-bg);
 }
+.summary.source-caution {
+  --status: var(--warn);
+  --pale: var(--warn-bg);
+}
 .verdict {
   display: flex;
   align-items: center;
@@ -97,6 +101,11 @@
   overflow-wrap: anywhere;
 }
 .verdict .invoice-source-reminder {
+  margin-top: 8px;
+}
+.verdict .source-caution-note {
+  color: var(--warn);
+  font-weight: 620;
   margin-top: 8px;
 }
 .status-icon {

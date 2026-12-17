@@ -23,6 +23,7 @@ export default defineConfig({
     'reliability.spec.ts',
     'zip321-interop.spec.ts',
     'checkout-rehearsal.spec.ts',
+    'first-run.spec.ts',
   ],
   workers: 1,
   forbidOnly: true,

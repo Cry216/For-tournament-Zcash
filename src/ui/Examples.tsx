@@ -13,7 +13,9 @@ export function Examples({ choose }: { choose: (name: Example) => void }) {
   return (
     <section className="examples" aria-labelledby="examples-title">
       <div className="examples-heading">
-        <h2 id="examples-title">{t('examples')}</h2>
+        <h2 id="examples-title" tabIndex={-1}>
+          {t('examples')}
+        </h2>
         <span>{t('testData')}</span>
       </div>
       <div className="example-row">
