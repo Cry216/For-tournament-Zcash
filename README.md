@@ -4,12 +4,14 @@
 
 A Zcash checkout QR can request the right total and still list an extra recipient who is not on the invoice. ZecGuard lets a developer catch that before release: it compares the Zcash payment request with an invoice from a separate, trusted source. It works offline and does not send a payment.
 
-**[Watch or download the demo](docs/demo/zecguard-demo.mp4)** · 59 sec · Ismail's narration with English captions.
+**[Download offline demo](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html)** · Ready-to-open HTML, no install.
+
+**[Demo video (MP4)](docs/demo/zecguard-demo.mp4)** · 59 sec · Ismail's narration with English captions. On the file page, choose **Download raw file** or **View raw**, then open the saved MP4.
 
 ## Try it in under a minute (no install)
 
-1. On GitHub, open [release/ZecGuard.html](release/ZecGuard.html). Click **Download raw file** (the down arrow).
-2. Open the downloaded **ZecGuard.html** in Chrome. You can disconnect now. No npm, server, account or wallet is needed.
+1. Click **Download offline demo** above to save **ZecGuard.html**.
+2. Open the saved **ZecGuard.html** in Chrome. You can disconnect now. No npm, server, account or wallet is needed.
 3. Click **Matching invoice**. The report says **Invoice matches**: one address, 0.05 ZEC.
 4. Click **Back to my inputs**, then **Extra recipient**. The report says **Invoice mismatch**. The total is still 0.05 ZEC, but the QR requests 0.04 for the first address and 0.01 for another. These are test data; no money moves.
 
@@ -78,7 +80,6 @@ The first command checks all four CLI outcomes and exact redacted JSON. The seco
 
 ## 8. Demo
 
-- **Application:** [Download the ready-to-open HTML](release/ZecGuard.html) using the GitHub file view as described above. No hosted version is required.
-- **Video:** Use the captioned MP4 at the top of this page. If GitHub does not play the MP4, click **View raw** (or **Download raw file**), then open the downloaded video.
+- **Application:** [Download ZecGuard.html](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html) and open the saved file locally. No hosted version is required.
+- **Video:** Download the captioned MP4 using the instructions at the top of this page. It may not play directly on GitHub.
 - **Repository:** [Cry216/For-tournament-Zcash](https://github.com/Cry216/For-tournament-Zcash). The Telegram submission post is still pending. The entry form needs the Telegram post link and the full 40-character SHA of the published submission commit.
-- [Recording and submission checklist (preparation notes)](docs/SUBMISSION-HANDOFF.md).
