@@ -116,6 +116,16 @@ const copy = {
   matchTitle: ['Invoice matches', 'Запрос совпадает со счётом', 'Сұрау шотқа сәйкес'],
   mismatchTitle: ['Invoice mismatch', 'Запрос отличается от счёта', 'Сұрау шотқа сәйкес емес'],
   inspectedTitle: ['Request decoded', 'Запрос прочитан', 'Сұрау оқылды'],
+  independentInvoiceTitle: [
+    'Independent invoice needed',
+    'Нужен независимый счёт',
+    'Тәуелсіз шот қажет',
+  ],
+  notComparedDesc: [
+    'Request decoded. No comparison verdict was issued.',
+    'Запрос прочитан. Результата сверки нет.',
+    'Сұрау оқылды. Салыстыру нәтижесі жоқ.',
+  ],
   matchDesc: [
     'All payment fields match the supplied invoice. This does not verify ownership or settlement.',
     'Все платёжные поля совпали. Владелец адреса и факт оплаты не проверялись.',
@@ -168,6 +178,7 @@ const copy = {
     'Zcash сілтемесін қой немесе QR таңда.',
   ],
   openReference: ['Add an invoice', 'Добавить счёт', 'Шотты қосу'],
+  replaceReference: ['Replace invoice', 'Заменить счёт', 'Шотты ауыстыру'],
   guideOne: [
     'Start with the QR or payment link you received. Pick a specific network if you know it.',
     'Загрузи полученный QR или вставь ссылку. Если знаешь сеть, укажи её.',
@@ -218,7 +229,7 @@ const copy = {
   ],
   exit: ['Exit codes', 'Коды завершения', 'Шығу кодтары'],
   invalid: ['Invalid input', 'Ошибка ввода', 'Қате деректер'],
-  noInvoice: ['No invoice', 'Нет счёта', 'Шот жоқ'],
+  noComparison: ['Not compared', 'Без сверки', 'Салыстырылмады'],
   compatibility: ['Wallet compatibility', 'Совместимость кошельков', 'Әмияндармен үйлесімділік'],
   versionNote: [
     'Zodl for iOS 3.7.2 rejected multi-recipient requests after earlier handling only the first. Check your wallet version. These notes come from release documentation, not a live wallet test.',
@@ -385,9 +396,9 @@ const problems = {
 
 const notes = {
   IDENTICAL_INPUTS: [
-    'The links are identical. Confirm that the invoice came from a separate, trusted source.',
-    'Ссылки идентичны. Убедись, что исходный счёт получен из независимого источника.',
-    'Сілтемелер бірдей. Шоттың бөлек әрі сенімді дереккөзден алынғанына көз жеткіз.',
+    'The links are identical. Use original order details from your own records or the merchant.',
+    'Ссылки идентичны. Возьми исходные данные заказа из своей системы или у продавца.',
+    'Сілтемелер бірдей. Тапсырыстың бастапқы деректерін өз жүйеңнен немесе сатушыдан ал.',
   ],
   MULTIPLE: [
     'This link asks for multiple payments. Some wallets reject these requests or only read one output.',

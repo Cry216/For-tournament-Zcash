@@ -58,7 +58,7 @@ From the repository root, use test files with the CLI:
     node src/cli.ts --request public/examples/match.png --invoice public/examples/invoice.txt --network test
     node src/cli.ts --request public/examples/split.png --invoice public/examples/invoice.txt --network test
 
-The expected exits are **0 match, 1 mismatch, 2 invalid, 3 decoded without an invoice**. The request may be a supported PNG or a ZIP-321 text file; the CLI invoice is text. In URI text, one final LF or CRLF is allowed; the app does not trim other whitespace or change QR bytes.
+The expected exits are **0 match, 1 mismatch, 2 invalid, 3 decoded without a comparison verdict**. The comparison is withheld when the supplied invoice link is identical to the request. Different text does not prove the invoice came from an independent source. The request may be a supported PNG or a ZIP-321 text file; the CLI invoice is text. In URI text, one final LF or CRLF is allowed; the app does not trim other whitespace or change QR bytes.
 
 ## 6. Testing
 

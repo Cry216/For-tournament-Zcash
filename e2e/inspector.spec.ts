@@ -121,15 +121,15 @@ test('rejects duplicate parameters, wrong network and malformed reference with a
   await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
 });
 
-test('identical input strings remind the user to check the independent source', async ({
+test('the comparison requires an independent invoice in the known ambiguous case', async ({
   page,
 }) => {
   await payment(page).fill(examples.match.invoice);
   await button(page, 'Invoice link').click();
   await page.getByLabel('Invoice link').fill(examples.match.invoice);
   await submit(page);
-  await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
-  await expect(page.locator('.verdict')).toContainText('identical');
+  await expect(page.getByRole('heading', { name: 'Independent invoice needed' })).toBeVisible();
+  await expect(page.locator('.verdict')).toContainText('No comparison verdict');
 });
 
 test('the offline production app reads real PNG without network or persistent storage', async ({

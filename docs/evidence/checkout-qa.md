@@ -2,6 +2,8 @@
 
 **This is an in-house rehearsal, not evidence of an external checkout, adoption or live processing.** An independent reviewer used the actual CLI in a clean checkout at `703d822521f49530f27d3b261e96b7e900f512f6`, with Node 24.24.0. Its portable HTML SHA-256 was `f2ee4469c787182683220b417b331059f57415f1983f6f0f21765263f133405a`. The PNGs and references already existed under `public/examples/`; they are from the same fixture family, not separate order-system exports. Nothing was rendered or modified for this review.
 
+The table is a historical receipt for the exact build above. On the current build, the B/B identical-link row returns exit 3 / inspected without a paired verdict. The valid A/A comparison and the wrong-order mismatch are unaffected.
+
 From the root, use `node src/cli.ts --request <request.png> --network test`; when the row names a reference, add `--invoice <reference.txt>`. Replace the placeholders with the matching file paths below. Use only the existing public fixtures; never fund them.
 
 | Check | Request | Reference | Expected and observed |

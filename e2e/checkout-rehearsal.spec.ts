@@ -123,14 +123,9 @@ test('staging checkout rehearsal detects one ordinary mismatched order that stil
   };
   expect(cli(qrA)).toEqual([3, inspected]);
   expect(cli(qrB)).toEqual([3, inspected]);
-  const matched = {
-    ...comparison,
-    status: 'match',
-    warnings: ['IDENTICAL_INPUTS'],
-    differences: [],
-  };
-  expect(cli(qrA, refA)).toEqual([0, matched]);
-  expect(cli(qrB, refB)).toEqual([0, matched]);
+  const withoutVerdict = { ...inspected, warnings: ['IDENTICAL_INPUTS'] };
+  expect(cli(qrA, refA)).toEqual([3, withoutVerdict]);
+  expect(cli(qrB, refB)).toEqual([3, withoutVerdict]);
   expect(cli(qrB, refA)).toEqual([1, crossed]);
 
   await page.goto(new URL('../release/ZecGuard.html', import.meta.url).href);
@@ -160,6 +155,6 @@ test('staging checkout rehearsal detects one ordinary mismatched order that stil
   await expect(page.getByLabel('QR decoded')).toBeVisible();
   await expect(page.getByLabel('Invoice link')).toHaveValue(textA);
   await submit.click();
-  await expect(page.getByRole('heading', { name: 'Invoice matches' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Independent invoice needed' })).toBeVisible();
   expect(externalRequests).toEqual([]);
 });

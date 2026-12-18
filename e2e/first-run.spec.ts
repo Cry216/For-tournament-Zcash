@@ -56,10 +56,7 @@ for (const [name, width, height] of [
   );
 }
 
-test('invoice guidance preserves decode-only and surfaces the identical-URI source caution', async ({
-  page,
-  context,
-}) => {
+test('invoice guidance makes an unavailable comparison clear', async ({ page, context }) => {
   await context.setOffline(true);
   await page.goto(html);
   const draft = page.getByLabel('Paste a ZIP-321 payment link');
@@ -75,25 +72,27 @@ test('invoice guidance preserves decode-only and surfaces the identical-URI sour
   await expect(page.getByLabel('Invoice link')).toBeFocused();
   await page.getByLabel('Invoice link').fill(uri);
   await submit.click();
-  await expect(page.getByRole('heading', { name: 'Invoice matches' })).toHaveAttribute(
+  await expect(page.getByRole('heading', { name: 'Independent invoice needed' })).toHaveAttribute(
     'aria-describedby',
     /\breport-identical-inputs\b/,
   );
   await expect(page.locator('.verdict')).toContainText('The links are identical');
-  await expect(page.locator('.summary.source-caution')).toBeVisible();
+  await expect(page.locator('.summary.inspected.source-caution')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Invoice matches' })).toHaveCount(0);
+  await expect(page.getByText('Invoice total', { exact: true })).toHaveCount(0);
   await expect(page.locator('.memo-details')).toHaveCount(0);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const report = await download;
   expect(JSON.parse(await readFile(await report.path(), 'utf8'))).toEqual({
     schema: 'zecguard/v1',
-    status: 'match',
+    status: 'inspected',
     network: 'test',
     outputs: 1,
     warnings: ['IDENTICAL_INPUTS'],
-    expectedOutputs: 1,
-    differences: [],
   });
+  await page.getByRole('button', { name: 'Replace invoice' }).click();
+  await expect(page.getByLabel('Invoice link')).toBeFocused();
 });
 
 test('manual and URI modes retain separate inputs; memo status does not reveal content', async ({

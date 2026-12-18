@@ -17,7 +17,9 @@ The [ledger export](../../scripts/checkout-rehearsal-export.mjs) reads only the 
 
 The [staging renderer](../../scripts/checkout-rehearsal-render.mjs) instead reads the independent decimal display catalog, builds the payment URI for each checkout, and uses the existing locked qrcode 1.5.4 dependency to render an opaque PNG. The page has only a local download, not a wallet action. The test downloads the actual displayed artifact in the browser, checks the downloaded bytes against the renderer's PNG, and sends those bytes to ZecGuard. This is not an independent external QR tool or checkout deployment.
 
-## Observed outcome
+## Historical observed outcome
+
+The table below records the older behavior at the documented HTML hash. On the current build, both QA-017/QA-017 and QA-018/QA-018 are decoded without a paired verdict (exit 3), even though the records were prepared separately. The wrong-order mismatch is still flagged.
 
 | QR from checkout | Reference from ledger | Result |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ The check works without a server after the initial package install. For a manual
     node scripts/checkout-rehearsal-render.mjs "$QA_OUT/storefront"
     node src/cli.ts --request "$QA_OUT/storefront/QA-018.png" --invoice "$QA_OUT/reference/QA-017.txt" --network test
 
-Open the storefront's QA-018.html directly and save the payment PNG to verify the displayed one. In release/ZecGuard.html, choose Testnet, upload that PNG, and paste the independently exported QA-017.txt into Invoice link. Use the QA-017 PNG for the positive control. Never use the QR's decoded text to construct its trusted reference.
+Open the storefront's QA-018.html directly and save the payment PNG to verify the displayed one. In release/ZecGuard.html, choose Testnet, upload that PNG, and paste the independently exported QA-017.txt into Invoice link. Swapping back to QA-017 loads its equal-link control; the current build decodes it but does not issue a paired verdict. Never use the QR's decoded text to construct its trusted reference.
 
 ## Why no external deployment claim
 

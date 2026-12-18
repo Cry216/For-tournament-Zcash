@@ -334,9 +334,9 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
           </span>
           <div className="verdict-copy">
             <h2 ref={heading} tabIndex={-1} aria-describedby={description}>
-              {t(title)}
+              {t(sourceCaution ? 'independentInvoiceTitle' : title)}
             </h2>
-            <p id="report-verdict-description">{t(desc)}</p>
+            <p id="report-verdict-description">{t(sourceCaution ? 'notComparedDesc' : desc)}</p>
             {showInvoice && (
               <p id="report-invoice-source" className="invoice-source-reminder">
                 {t('guideTwo')}
@@ -355,7 +355,7 @@ export function Results({ result: r, example, reset, edit, tryExample }: ResultP
           </div>
           {!showInvoice && (
             <button type="button" className="extra-action" onClick={() => edit(true)}>
-              {t('openReference')}
+              {t(sourceCaution ? 'replaceReference' : 'openReference')}
               <ArrowRight />
             </button>
           )}

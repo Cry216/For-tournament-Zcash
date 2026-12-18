@@ -130,7 +130,10 @@ function compareInCli(zecguard, request, expected) {
     child.status === 0 && report.status === 'match' && report.network === 'test' &&
     Array.isArray(report.differences) && report.differences.length === 0
   ) {
-    return decision(0, 'match', [], warnings);
+    // Older inspectors can report a match with an insufficient-reference warning.
+    return warnings.includes('IDENTICAL_INPUTS')
+      ? decision(3, 'not-compared', [], warnings)
+      : decision(0, 'match', [], warnings);
   }
   if (child.status === 1 && report.status === 'mismatch' && Array.isArray(report.differences)) {
     const differences = report.differences.map((item) => item.kind);

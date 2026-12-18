@@ -4,6 +4,10 @@
 
 Start with the [current evidence index](evidence/README.md) or the [no-install demo](../README.md#try-it-in-under-a-minute-no-install).
 
+The reference-confidence update changes the previous identical-link warning to an inspection without a comparison verdict. A fresh Linux run on this source checked Node 24.24.0 and Chromium 158.0.8127.0: **77 Node**, **15 offline browser** and **4 judge CLI** checks passed. CLI/HTML also agreed on all three shipped external-POS fixture pairs in an offline browser (two matches and one wrong-order mismatch; no HTTP(S) requests). Lint, type checking and deterministic rebuild passed. The browser and CLI did not open a wallet. The historical external-POS capture and replay remain pinned to ZecGuard `f42ec6dca04899aa28856434806f6a8d2cefdebf`; this update reran the comparison against its saved PNGs on the new build, not the archived capture harness on a different revision.
+
+### Previous build receipt
+
 A fresh Linux run used the source from `e68acb220fd0032a359582b60a97a3dfb7c37553`, Node 24.24.0 and Chrome Headless Shell 160.0.8195.19. It checked the tracked [portable HTML](../release/ZecGuard.html) before rebuilding it.
 
 | Check | Result on that revision |

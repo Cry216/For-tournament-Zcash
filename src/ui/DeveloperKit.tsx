@@ -10,7 +10,7 @@ const codes = [
   ['./examples/split.png', 'split', 'split.png', 130],
   ['./examples/amount.png', 'amountCase', 'amount.png', 106],
 ] as const;
-const exits = ['matchTitle', 'mismatchTitle', 'invalid', 'noInvoice'] as const;
+const exits = ['matchTitle', 'mismatchTitle', 'invalid', 'noComparison'] as const;
 
 export function DeveloperKit() {
   const { t } = useCopy();

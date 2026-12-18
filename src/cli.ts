@@ -89,7 +89,7 @@ if (args.length === 1 && args[0] === '--help') {
       'Usage: node src/cli.ts --request path [--invoice path] [--network main|test|regtest]',
       'Request: an opaque PNG or a UTF-8 text file. Invoice: independent ZIP-321 text file.',
       'If your QR image is JPEG, export it as PNG before checking.',
-      'Exit 0 match, 1 mismatch, 2 invalid input, 3 inspection without invoice.',
+      'Exit 0 match, 1 mismatch, 2 invalid input, 3 decoded without a comparison verdict.',
       '',
     ].join('\n'),
   );

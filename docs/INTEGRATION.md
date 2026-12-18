@@ -4,7 +4,7 @@
 
 Start with a public testnet order in your order system. Save the **original expected ZIP-321 URI** as a text fixture. Take the other input from the customer-facing renderer after the template, encoding and QR generation steps. A saved QR image tests more of this path than a string taken before the renderer.
 
-Do not generate the expected invoice from the QR being tested. If both inputs share the same bug, the comparison can succeed. In particular, use an address and amount from the test order or a separately reviewed fixture. The application warns about identical URI strings because their origins matter.
+Do not generate the expected invoice from the QR being tested. If both inputs share the same bug, the comparison can succeed. In particular, use an address and amount from the test order or a separately reviewed fixture. When the two URI strings are identical, ZecGuard decodes the request but withholds the comparison verdict. This can also happen with separately produced files. Different strings do not prove independent origin: use the checkout or merchant order record, not the observed request, for the reference.
 
 ## Run it in a test job
 
@@ -14,7 +14,7 @@ After `npm ci`, run the following from this repository. Replace the request path
 node src/cli.ts --request public/examples/match.png --invoice public/examples/invoice.txt --network test
 ```
 
-The default test-runner behavior of failing on any nonzero exit code is appropriate here. A missing reference is a distinct, unsuccessful outcome. The executable also supplies `--help`. Prefer `node src/cli.ts` to a package manager wrapper if another program consumes stdout as JSON.
+The default test-runner behavior of failing on any nonzero exit code is appropriate here. A missing or textually identical invoice is a distinct, unsuccessful outcome (exit 3; no comparison verdict). The executable also supplies `--help`. Prefer `node src/cli.ts` to a package manager wrapper if another program consumes stdout as JSON.
 
 The included split image returns exit 1. Its complete report, formatted for readability, is
 
@@ -35,7 +35,7 @@ The included split image returns exit 1. Its complete report, formatted for read
 
 The numbers in `actual` and `expected` are ZIP-321 **indexes**. Index 0 denotes a field without a suffix. Index 1 corresponds to `address.1` and `amount.1`. Missing and extra lines have an index on just one side. An invalid request returns a controlled error code and, when known, the input side. The CLI omits user-provided paths and parser messages from its own reports.
 
-The [internal order-pairing rehearsal](evidence/checkout-qa.md) records two decode controls, two matches, and one mispaired test order. Both input families come from the same demo; this is not evidence of an external integration.
+The [internal order-pairing rehearsal](evidence/checkout-qa.md) records the historical outcomes on its pinned build; its identical-link control is now a decode-only result without a comparison verdict. Both input families come from the same demo; this is not evidence of an external integration.
 
 Avoid storing unredacted production QR images as build artifacts. Even the reduced report includes the network, counts and indexes. Keep runtime warnings and application-level policy separate. A merchant that requires shielded destinations can add its own assertion about `TRANSPARENT` or `TRANSPARENT_FALLBACK` in addition to checking for a match.
 
@@ -54,10 +54,11 @@ Run this example in an ES module at the repository root with Node.js 24. The imp
 ```ts
 import { readFile } from 'node:fs/promises';
 import { inspect, redact } from './src/core/inspect.ts';
+import { unwrapTextLink } from './src/core/text-input.ts';
 import { decodeImageBytes } from './src/qr/node.ts';
 
 const request = await decodeImageBytes(await readFile('public/examples/split.png'));
-const invoice = await readFile('public/examples/invoice.txt', 'utf8');
+const invoice = unwrapTextLink(await readFile('public/examples/invoice.txt', 'utf8'));
 const result = inspect(request, { invoice, network: 'test' });
 console.log(JSON.stringify(redact(result)));
 if (result.status !== 'match') process.exitCode = 1;

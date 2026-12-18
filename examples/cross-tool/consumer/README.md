@@ -8,10 +8,10 @@ Copy checkout-gate.mjs into your staging QA project and use this as a local CI s
 
 The ZecGuard checkout must already have its pinned npm dependencies installed. The separate [sample order export](../authority/orders.json) documents the testnet-only subset this example accepts: recipients, integer zatoshi amounts and optional memo text. Export this from your trusted test order system first. Do not reconstruct it from the rendered QR. The adapter doesn't replace an order system or support every ZIP-321 invoice feature.
 
-- **0 / match:** the release step passes. A warning does not prove or invalidate the reference's independence; the team must confirm where it came from.
+- **0 / match:** the release step passes. This is a comparison of terms, not proof of origin. Confirm that the reference came from the order export.
 - **1 / mismatch:** block release; the response names what differs.
 - **2 / invalid or missing reference:** block release. Leaving out the order is not decode-only success.
-- **3 / not compared:** block release. A decoded request with no agreement verdict is not a pass.
+- **3 / not compared:** block release. No comparison verdict is a non-pass. The gate also refuses older inspector reports that say match but carry the identical-input warning.
 
 ## Observed local CI control
 
@@ -25,7 +25,7 @@ The [consumer test](../../../tests/consumer-gate.test.ts) starts in a fresh dire
 | QA-204 | Not supplied | 2 / missing reference |
 | QA-204 | QA-206 (no corresponding row) | 2 / invalid reference |
 
-The real CLI returned exit 3 when tested directly with no invoice. The consumer always requires and exports a reference; the wrapper's defensive branch for an unexpected exit 3 was not exercised by the five rows above.
+The table above runs the real CLI with ordinary staged orders. A separate consumer contract test uses synthetic report stubs to verify that both a current inspected result and a legacy match carrying the identical-input warning fail closed. It does not run a checkout or decode a QR in the stub.
 
 Both ordinary PNGs independently decoded to valid requests in the [cross-tool evidence](../../../docs/evidence/cross-tool-proof.md). The extra operation proved here is a fail-closed release step driven by an order ID and an existing structured export, without a human having to compose the reference URI. Of one staged mispairing, one was blocked; the two right-order controls were not blocked. This does not measure a merchant's workflow, production reliability, market demand or time savings.
 

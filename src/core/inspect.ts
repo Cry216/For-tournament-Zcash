@@ -49,8 +49,11 @@ export function inspect(uri: string, options: Options = {}): Inspection {
       issue: { source: 'invoice', code: 'INVOICE_AMOUNT_REQUIRED', field: 'amount' },
     };
   }
+  // Identical text is not enough to treat this request as independently compared.
+  // Different text, by itself, is not proof that its source is independent either.
+  if (options.invoice === uri)
+    return { status: 'inspected', request, warnings: [...warnings, 'IDENTICAL_INPUTS'] };
   const diffs = compare(request, invoice);
-  if (options.invoice === uri) warnings.push('IDENTICAL_INPUTS');
   return { status: diffs.length ? 'mismatch' : 'match', request, invoice, warnings, diffs };
 }
 
