@@ -1,87 +1,87 @@
 # ZecGuard
 
-**Developer Tools & Infrastructure · Zcash Build Weekend Kazakhstan 2026**
+Hi, I'm Ismail. I built ZecGuard to compare a checkout QR with a separate Zcash invoice before release.
 
-A Zcash checkout QR can request the right total and still list an extra recipient who is not on the invoice. ZecGuard lets a developer catch that before release: it compares the Zcash payment request with an invoice from a separate, trusted source. It works offline and does not send a payment.
-
-**[Download offline demo](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html)** · Ready-to-open HTML, no install.
-
-The [release](https://github.com/Cry216/For-tournament-Zcash/releases/tag/zecguard-build-weekend-2026) is tagged at `8dae7bd`; its HTML is byte-for-byte the same as the [tracked HTML](release/ZecGuard.html) (SHA-256 `a2f819993252544e0a6ab3a370b945408d876011cc02810f48f58d8399830d5c`).
-
-**[Demo video (MP4)](docs/demo/zecguard-demo.mp4)** · 59 sec · Ismail's narration with English captions. On the file page, choose **Download raw file** or **View raw**, then open the saved MP4.
+The shop's invoice says **0.05 ZEC**. So does the QR. But the QR asks for **0.04** for the shop and **0.01** for a second address. Checking just the total would miss that.
 
 ## Try it in under a minute (no install)
 
-1. Click **Download offline demo** above to save **ZecGuard.html**.
-2. Open the saved **ZecGuard.html** in Chrome. You can disconnect now. No npm, server, account or wallet is needed.
-3. Click **Matching invoice**. The report says **Invoice matches**: one address, 0.05 ZEC.
-4. Click **Back to my inputs**, then **Extra recipient**. The report says **Invoice mismatch**. The total is still 0.05 ZEC, but the QR requests 0.04 for the first address and 0.01 for another. These are test data; no money moves.
+**[Download ZecGuard.html](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html)** and open the saved file in Chrome. You can disconnect now. The examples use test data; you don't need a wallet or any ZEC.
 
-![Actual offline testnet result: both totals are 0.05 ZEC; ZecGuard flags a changed amount and an extra recipient.](docs/evidence/media/testnet-invoice-mismatch.png)
+1. Click **Matching invoice**. You'll see **Invoice matches**: one address, 0.05 ZEC.
+2. Click **Back to my inputs**, then **Extra recipient**. You'll see **Invoice mismatch**. Under **Differences**, look for **Amount changed** and **Extra recipient**. The invoice and the total are unchanged.
+
+![Offline report: both totals are 0.05 ZEC, but the QR lists a second recipient.](docs/evidence/media/testnet-invoice-mismatch.png)
+
+Prefer to watch? [Here's my 59-second walkthrough with English captions](docs/demo/zecguard-demo.mp4). If GitHub shows a file page instead of a player, choose **Download raw file**.
 
 ## 1. Team
 
-- **Name:** Ismail
-- **Role:** Solo participant. Ismail chose the checkout problem and demo, directed the build and reviews, and recorded the narration.
+I'm the only participant. This is my entry in **Developer Tools & Infrastructure** at Zcash Build Weekend Kazakhstan 2026.
 
-**Pre-event work:** The prototype, standalone HTML, CLI, synthetic examples, automated checks, checkout rehearsal and external POS compatibility test were prepared before Build Weekend. They are not being claimed as work done during the event.
+I chose the checkout problem and demo, reviewed the work and recorded the narration. OpenAI Codex generated substantial parts of the design, code, tests and docs. I also used AI tools for screen capture, editing and captions.
 
-**AI and reuse:** Under Ismail's direction, OpenAI Codex generated substantial parts of the design, implementation, tests and documentation. AI tools also helped with the screen capture, video editing and captions. ZecGuard reuses a ZIP-321 library, ZXing and other packages, and published ZecDev vectors. See [third-party and license notices](licenses/README.md) and the [vectors' MIT license](tests/vectors/LICENSE). Notices are bundled in the standalone HTML.
+I started before the event. The prototype, offline HTML, CLI, examples, automated checks, staging tests and external checkout compatibility test were in place before Build Weekend.
 
 ## 2. Project Description
 
-**For:** Developers testing a Zcash checkout before release.
+Use the final QR or payment link from your checkout. Take the expected terms from a separate source you trust, such as an order export. Use the order export for the reference, not data extracted from the same QR.
 
-Supply the request customers would see and supply the expected invoice from a trusted independent source. ZecGuard checks each output, not just the total. The CLI can fail a release check; the browser shows the changed field. Without an invoice, the app only decodes the request. Do not derive the reference from the QR under test.
+Why check the QR itself? In [ZecHub issue #1246](https://github.com/ZecHub/zechub-wiki/issues/1246), the interface showed 0.0001 ZEC but the QR requested 0.05. That's a different case from the two-recipient demo above. A QR can be readable and still ask for the wrong payment.
 
 ## 3. Zcash Integration
 
-- **ZIP-321:** ZecGuard uses [Zcash Payment Request URIs](https://zips.z.cash/zip-0321) and decodes local PNGs with ZXing WASM. The browser and CLI share the inspection code. They compare recipients, network policy, integer zatoshis, memo bytes and supported optional fields.
-- **Privacy:** The portable app reads inputs locally with no server or stored inspection history. Anyone holding a request can read its embedded ZIP-321 memo. The on-screen report shows supplied terms to the user; downloaded JSON omits addresses, amounts, memo text, labels, messages and raw inputs but includes result metadata. The local device, extensions, clipboard and downloaded files are outside this protection.
-- **What was verified:** The [current evidence](docs/evidence/README.md) includes pinned librustzcash reference-parser tests and two *new synthetic* testnet URIs generated by librustzcash, encoded as PNG by Segno, then decoded in the actual offline app and CLI. No wallet or external merchant integration was tested.
-- **External checkout compatibility:** The [current offline UI and CLI checks](docs/QA-EVIDENCE.md#current-review) reran the comparison using saved PNGs from the unmodified Shielded ZEC Checkout demo. Download [QR A](docs/evidence/external-checkout/assets/POS-A.png), [QR B](docs/evidence/external-checkout/assets/POS-B.png), [invoice A](docs/evidence/external-checkout/assets/invoice-POS-A.txt) and [invoice B](docs/evidence/external-checkout/assets/invoice-POS-B.txt) using GitHub’s raw-download control. In the offline demo above, choose **Testnet**, upload a PNG as **QR image**, paste the invoice text into **Invoice link**, and click **Inspect payment**. A/A and B/B match; B/A flags a changed amount and an extra recipient, although both totals are 0.07 ZEC. The [archived capture, logs and replay](docs/evidence/external-checkout/README.md) are pinned to ZecGuard `f42ec6d`; you do not need that older HTML for this check. These are synthetic test orders, not evidence of merchant adoption or payment.
-- **Checkout result:** The [staged consumer CI example](examples/cross-tool/consumer/README.md) creates its reference from a separate structured test order export. Two correct pairs pass, one wrong-order QR fails on the amount, and missing reference data blocks release. This is a reusable test step, not evidence of production use.
+A [ZIP-321 payment link](https://zips.z.cash/zip-0321) can list more than one Zcash recipient. ZecGuard reads the link directly or decodes it from a PNG with ZXing. The [browser and CLI comparison](src/core/compare.ts) checks addresses, amounts in whole zatoshis, memo bytes, labels, messages and optional fields. It checks network compatibility and ignores the order of otherwise identical recipients.
+
+**Try a QR from another checkout.** I used the unmodified Shielded ZEC Checkout demo to generate QR codes for two synthetic testnet orders, each totaling **0.07 ZEC**. Both match their own invoices. QR B with invoice A does not: A expects 0.07 for one address, but B asks for 0.05 there and 0.02 elsewhere.
+
+To repeat it, open the HTML above, set **Testnet**, upload [QR B](docs/evidence/external-checkout/assets/POS-B.png) under **QR image**, paste the contents of [invoice A](docs/evidence/external-checkout/assets/invoice-POS-A.txt) into **Invoice link**, then click **Inspect payment**. Use **Download raw file** to save the PNG from GitHub. [See the expected result](docs/evidence/external-checkout/assets/POS-B-QR__POS-A-invoice.png).
+
+The [original capture](docs/evidence/external-checkout/README.md) used build `f42ec6d`; the [current browser and CLI checks](docs/QA-EVIDENCE.md#current-review) reused those PNGs. A [separate test](docs/evidence/cross-tool-proof.md) used librustzcash to generate two payment links and Segno to encode them as QR images. These tests didn't involve a live wallet, a merchant deployment or a payment.
 
 ## 4. Installation
 
-**Want to try it?** Use the [download steps above](#try-it-in-under-a-minute-no-install). The standalone file already contains its dependencies.
+The [offline demo](#try-it-in-under-a-minute-no-install) needs no installation. For source development or the CLI, use Node 24 (or Node 22.18+ on the 22.x line). From the repository root:
 
-**Want to build or use the CLI?** Use Node 24 (or Node 22.18 or newer on the 22.x line). With npm registry access or a populated npm cache, run:
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+```
 
-    npm ci --ignore-scripts --no-audit --no-fund
-    npm run build
-
-The output is release/ZecGuard.html. No API key, wallet, environment file, node service or database is required.
+Open `release/ZecGuard.html`. The build needs the npm packages; the finished file needs no server, API key or internet connection.
 
 ## 5. Running the Project
 
-Open the built HTML locally. For development, npm run dev starts the local Vite interface.
+In the browser, select the expected network. Supply a QR PNG or payment link, then a separate invoice link (or **Enter details** for one recipient). Click **Inspect payment**. For local UI development, run `npm run dev`.
 
-From the repository root, use test files with the CLI:
+For the same check in a terminal, run these separately:
 
-    node src/cli.ts --request public/examples/match.png --invoice public/examples/invoice.txt --network test
-    node src/cli.ts --request public/examples/split.png --invoice public/examples/invoice.txt --network test
+```sh
+node src/cli.ts --request public/examples/match.png --invoice public/examples/invoice.txt --network test
+node src/cli.ts --request public/examples/split.png --invoice public/examples/invoice.txt --network test
+```
 
-The expected exits are **0 match, 1 mismatch, 2 invalid, 3 decoded without a comparison verdict**. The comparison is withheld when the supplied invoice link is identical to the request. Different text does not prove the invoice came from an independent source. The request may be a supported PNG or a ZIP-321 text file; the CLI invoice is text. In URI text, one final LF or CRLF is allowed; the app does not trim other whitespace or change QR bytes.
+The first exits **0** (match). The second exits **1** (mismatch), on purpose. **2** means invalid input. **3** means decoded, not compared: no invoice was supplied, or the two links were identical. Different text doesn't prove independent origin. The [staged checkout gate](examples/cross-tool/consumer/README.md) checks an order export and lets only a match pass.
 
 ## 6. Testing
 
-For the bundled test data, request **match.png** matches **invoice.txt**. **split.png** requests the same total but changes 0.05 ZEC to 0.04 ZEC on the first output and adds a 0.01 ZEC output. These are packaged test examples, not independently generated merchant records.
+```sh
+npm test
+npm run verify:judge
+npm run test:offline
+```
 
-    npm run verify:judge
-    npm run test:offline
-
-The first command checks all four CLI outcomes and exact redacted JSON. The second opens the built portable file offline in a locally installed supported Chrome/Chromium. See [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks), the [Rust/Segno replay without preinstalled Rust](docs/evidence/cross-tool-proof.md#replay-without-preinstalled-rust), and the [staged checkout check](examples/cross-tool/consumer/README.md).
+The [recorded run](docs/QA-EVIDENCE.md#current-review) passed 77 Node tests, four CLI checks and 15 offline browser tests. The browser tests open the actual HTML from disk. They need a supported local Chrome or Chromium; see [browser setup](docs/QA-EVIDENCE.md#repeat-the-checks). Credits: [third-party notices](licenses/README.md) and [ZecDev test vectors](THIRD_PARTY_ZIP321.md).
 
 ## 7. Project Limitations
 
-- Match means agreement with the supplied invoice, not ownership, signing, payment, or settlement. A wrong reference can make the result misleading.
-- Request images must be opaque, static, non-interlaced PNGs, up to 8 bits per channel, 5 MiB, 12 megapixels and 6,000 pixels per side. Export JPEG as PNG; renaming does not convert it. Use a single clear QR. The scanner can miss obscured symbols.
-- ZEC only. An ambiguous transparent development address can be compatible with testnet and regtest. The network setting is a constraint, not proof that a chain was used.
-- The manual invoice form represents one output. Use a ZIP-321 invoice link for multiple outputs or fields the manual form does not represent. Never enter secrets or fund the examples.
+- A match means the request agrees with the invoice you supplied. It doesn't tell you who owns the address, authenticate the invoice, or tell you anyone paid. ZecGuard doesn't sign or send transactions.
+- The portable app doesn't upload inputs or save inspection history. The on-screen report shows payment details; the exported JSON omits addresses, amounts, memo text, labels, messages and raw inputs. A memo in a payment link is readable by anyone who has the link. ZecGuard can't protect your clipboard, extensions or downloaded files.
+- Use one clear QR in an opaque, static, non-interlaced PNG, up to 8 bits per channel, 5 MiB, 12 megapixels and 6,000 pixels per side. Export a JPEG as PNG rather than just renaming it.
+- ZEC only. Some transparent addresses are valid on both testnet and regtest. The network setting checks compatibility; it doesn't tell you which chain was used.
 
 ## 8. Demo
 
-- **Application:** [Download ZecGuard.html](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html) and open the saved file locally. It is the same tracked HTML identified above; no hosted version is required.
-- **Video:** Download the captioned MP4 using the instructions at the top of this page. It may not play directly on GitHub.
-- **Repository:** [Cry216/For-tournament-Zcash](https://github.com/Cry216/For-tournament-Zcash). The Telegram submission post is still pending. The entry form needs the Telegram post link and the full 40-character SHA of the published submission commit.
+[Get the offline app](https://github.com/Cry216/For-tournament-Zcash/releases/download/zecguard-build-weekend-2026/ZecGuard.html) · [Watch the walkthrough](docs/demo/zecguard-demo.mp4) · [Browse the verification evidence](docs/evidence/README.md)
+
+If you want to check your download, the [release HTML](https://github.com/Cry216/For-tournament-Zcash/releases/tag/zecguard-build-weekend-2026) (tagged at `8dae7bd`) and the [copy in this repository](release/ZecGuard.html) have the same SHA-256: `a2f819993252544e0a6ab3a370b945408d876011cc02810f48f58d8399830d5c`.
