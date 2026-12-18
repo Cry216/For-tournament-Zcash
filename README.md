@@ -13,7 +13,7 @@ The shop's invoice says **0.05 ZEC**. So does the QR. But the QR asks for **0.04
 
 ![Offline report: both totals are 0.05 ZEC, but the QR lists a second recipient.](docs/evidence/media/testnet-invoice-mismatch.png)
 
-Prefer to watch? [Here's my 59-second walkthrough with English captions](docs/demo/zecguard-demo.mp4). If GitHub shows a file page instead of a player, choose **Download raw file**.
+Prefer to watch? [Here's my 63-second walkthrough with English captions](docs/demo/zecguard-demo.mp4). If GitHub shows a file page instead of a player, choose **Download raw file**.
 
 ## 1. Team
 
