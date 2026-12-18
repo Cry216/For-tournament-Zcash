@@ -1,0 +1,27 @@
+{
+  "browser": "158.0.8127.0",
+  "node": "v24.24.0",
+  "offline": true,
+  "httpRequests": [],
+  "unresolvedPageErrors": [],
+  "records": [
+    {
+      "atUtc": "2026-12-18T08:03:14.049Z",
+      "order": "POS-A",
+      "sourceSha": "887c6fb2441801351d3709fdcc6206e2fac9a06d",
+      "source": "browser screenshot of unchanged #qr rendered by the external checkout UI",
+      "sha256": "7ba4652228ca14b909d8e0a3f801441d88bb7524f69c1b91d12aad05d4381a2b",
+      "width": 640,
+      "height": 654
+    },
+    {
+      "atUtc": "2026-12-18T08:03:15.091Z",
+      "order": "POS-B",
+      "sourceSha": "887c6fb2441801351d3709fdcc6206e2fac9a06d",
+      "source": "browser screenshot of unchanged #qr rendered by the external checkout UI",
+      "sha256": "3f59c843be85cdfff2b11246077bc0876048c82b2d1547bb5d78c5c417b6fb00",
+      "width": 640,
+      "height": 654
+    }
+  ]
+}

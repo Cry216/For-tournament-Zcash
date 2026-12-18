@@ -1,0 +1,4 @@
+oracle initial record (before loading POS): 2026-12-18T08:01:27Z
+89756c19201a4989c097fdb78ada7cd4d8af50becea578be27a23439c4ef8adc  evidence/assets/orders.json
+770fcee7e9d55b5d6d041e6f1f77fbd8565427544865c421ed9efe84ea7135b2  invoice-POS-A.txt
+8f4331c739605a9cba316058429e71d2578a38384c67f480585d2acad3544af3  invoice-POS-B.txt

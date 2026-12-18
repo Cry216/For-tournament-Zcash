@@ -1,0 +1,8 @@
+ZecGuard public main: f42ec6dca04899aa28856434806f6a8d2cefdebf	refs/heads/main
+ZecGuard checkout: f42ec6dca04899aa28856434806f6a8d2cefdebf
+POS checkout: 887c6fb2441801351d3709fdcc6206e2fac9a06d
+Both tracked diffs (must be empty):
+1a08f26fd40a6c4507768407f2f7f9c4c213902c53338c2522f3bc028ae17859  source/zecguard/release/ZecGuard.html
+8258ac32f4204d2ca485cebc50f82ce2507220e8554226656b0822128a0288a5  source/pos/docs/index.html
+79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c  source/pos/docs/qrcode.js
+58fbd46d78801a86393f8e34034e8547d34e660a159d2657a6550b95a21b97c6  source/pos/docs/zip321.js

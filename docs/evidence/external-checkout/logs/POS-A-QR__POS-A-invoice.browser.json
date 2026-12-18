@@ -1,0 +1,9 @@
+{
+  "schema": "zecguard/v1",
+  "status": "match",
+  "network": "test",
+  "outputs": 1,
+  "warnings": [],
+  "expectedOutputs": 1,
+  "differences": []
+}

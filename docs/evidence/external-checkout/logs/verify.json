@@ -1,0 +1,57 @@
+{
+  "browser": "158.0.8127.0",
+  "node": "v24.24.0",
+  "offline": true,
+  "httpRequests": [],
+  "unresolvedPageErrors": [],
+  "records": [
+    {
+      "atUtc": "2026-12-18T08:03:21.168Z",
+      "qrId": "POS-A",
+      "invoiceId": "POS-A",
+      "requestSha256": "7ba4652228ca14b909d8e0a3f801441d88bb7524f69c1b91d12aad05d4381a2b",
+      "invoiceSha256": "770fcee7e9d55b5d6d041e6f1f77fbd8565427544865c421ed9efe84ea7135b2",
+      "browserHeading": "match",
+      "totals": [
+        "0.07 ZEC",
+        "0.07 ZEC"
+      ],
+      "cliExit": 0,
+      "addressesAmountsAndMemo": "checked in UI",
+      "matchesExpectedReportedDifferences": true,
+      "oracleIsNotDecodedUri": true
+    },
+    {
+      "atUtc": "2026-12-18T08:03:24.377Z",
+      "qrId": "POS-B",
+      "invoiceId": "POS-B",
+      "requestSha256": "3f59c843be85cdfff2b11246077bc0876048c82b2d1547bb5d78c5c417b6fb00",
+      "invoiceSha256": "8f4331c739605a9cba316058429e71d2578a38384c67f480585d2acad3544af3",
+      "browserHeading": "match",
+      "totals": [
+        "0.07 ZEC",
+        "0.07 ZEC"
+      ],
+      "cliExit": 0,
+      "addressesAmountsAndMemo": "checked in UI",
+      "matchesExpectedReportedDifferences": true,
+      "oracleIsNotDecodedUri": true
+    },
+    {
+      "atUtc": "2026-12-18T08:03:27.623Z",
+      "qrId": "POS-B",
+      "invoiceId": "POS-A",
+      "requestSha256": "3f59c843be85cdfff2b11246077bc0876048c82b2d1547bb5d78c5c417b6fb00",
+      "invoiceSha256": "770fcee7e9d55b5d6d041e6f1f77fbd8565427544865c421ed9efe84ea7135b2",
+      "browserHeading": "mismatch",
+      "totals": [
+        "0.07 ZEC",
+        "0.07 ZEC"
+      ],
+      "cliExit": 1,
+      "addressesAmountsAndMemo": "checked in UI",
+      "matchesExpectedReportedDifferences": true,
+      "oracleIsNotDecodedUri": true
+    }
+  ]
+}

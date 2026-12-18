@@ -1,0 +1,33 @@
+{
+  "network": "testnet",
+  "warning": "Synthetic test orders. Public ZIP-321 testnet fixture addresses. Do not pay.",
+  "source": "Expected settlement-free payment terms were recorded first; both public fixture addresses are the unmodified default fields in Mgarpy/shielded-zec-checkout docs/index.html at 887c6fb2441801351d3709fdcc6206e2fac9a06d. Neither application, URI under test nor any QR data was consulted for amounts and memo.",
+  "orders": [
+    {
+      "id": "POS-A",
+      "totalZatoshis": 7000000,
+      "payments": [
+        {
+          "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+          "zatoshis": 7000000,
+          "memoUtf8": "Test order only — kopi"
+        }
+      ]
+    },
+    {
+      "id": "POS-B",
+      "totalZatoshis": 7000000,
+      "payments": [
+        {
+          "address": "ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez",
+          "zatoshis": 5000000,
+          "memoUtf8": "Test order only — kopi"
+        },
+        {
+          "address": "tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU",
+          "zatoshis": 2000000
+        }
+      ]
+    }
+  ]
+}

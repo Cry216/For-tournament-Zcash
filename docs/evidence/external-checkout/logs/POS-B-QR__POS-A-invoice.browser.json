@@ -1,0 +1,22 @@
+{
+  "schema": "zecguard/v1",
+  "status": "mismatch",
+  "network": "test",
+  "outputs": 2,
+  "warnings": [
+    "MULTIPLE",
+    "TRANSPARENT"
+  ],
+  "expectedOutputs": 1,
+  "differences": [
+    {
+      "kind": "amount",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "kind": "extra",
+      "actual": 1
+    }
+  ]
+}
